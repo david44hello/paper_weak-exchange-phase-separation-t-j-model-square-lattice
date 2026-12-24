@@ -1,0 +1,946 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Light Doping Splits the Square-Lattice t-J Model into Hole-Free and Hole-Rich Phases at Every Fixed Weak Exchange},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbf{E}}
+\newcommand{\Prob}{\mathbf{P}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\fA}{\mathfrak{A}}
+\newcommand{\Sb}{\mathbf{S}}
+\newcommand{\bs}{\boldsymbol}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\dd}{\,d}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\kb}[1]{\lvert #1\rangle\langle #1\rvert}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cY}{\mathcal{Y}}
+\newcommand{\sN}{\mathsf{N}}
+\newcommand{\sF}{\mathsf{F}}
+\newcommand{\sM}{\mathsf{M}}
+\newcommand{\sO}{\mathsf{O}}
+\newcommand{\sV}{\mathsf{V}}
+\newcommand{\sY}{\mathsf{Y}}
+\newcommand{\nn}{\boldsymbol n}
+\newcommand{\mm}{\boldsymbol m}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\Pay}{Pay}
+
+\title[Phase separation in the $t$-$J$ model on the square lattice]{Light Doping Splits the Square-Lattice $t$-$J$ Model into Hole-Free and Hole-Rich Phases at Every Fixed Weak Exchange}
+\author{Dave Goel}
+\subjclass[2020]{Primary 82B10; Secondary 82B20, 82B26, 82D40}
+\keywords{$t$-$J$ model, square lattice, phase separation, doped antiferromagnet, weak exchange, contour argument, thermodynamic limit, ground state energy, strongly correlated electrons}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25595404}{December 24, 2026, 10:00 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/JVJNJ.JWJFB}{mathpreprints.org/JVJNJ.JWJFB}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+We consider the $t$-$J$ model on the square lattice in the thermodynamic limit, for a fixed small ratio $J/t$. We prove that there is $J_0>0$ such that for every fixed $0<J/t\le J_0$ the energy per site of the ground states is exactly an affine function of the density of holes on an interval $[0,\delta_J]$ with $\delta_J>0$. So a lightly doped antiferromagnet separates into a phase without holes and a phase that is rich in holes, as Emery, Kivelson and Lin proposed in 1990. As $J/t\to0$, the number $\delta_J(J/t)^{-1/2}$ converges to $(a/2\pi)^{1/2}$, where $a$ is the largest possible mean number of singlets of neighboring spins per site. The two phases are seen in space. Let $\nu>0$, let $J/t$ be fixed and small depending on $\nu$, and let the density of holes be at most $(1-\nu)(a/2\pi)^{1/2}(J/t)^{1/2}$. Then in every ground state, for a suitable translation of a grid of large squares, the expected fraction of squares with an intermediate density of holes is as small as we like. So nearly every square has either almost no holes, or at least nearly the density $(a/2\pi)^{1/2}(J/t)^{1/2}$. In three dimensions the same was proved in a companion paper by a contour argument for strongly correlated states. In two dimensions the direction of the spins in a region of the lattice is more uncertain, and the main step of that proof fails. We replace it by two new results: a sharp reduction of the energy to that of one hole for regions of nearly every size, and a bound for the singlets next to a hole by the part of the kinetic energy that this reduction does not use.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/JVJNJ.JWJFB}{mathpreprints.org/JVJNJ.JWJFB} and \href{https://github.com/david44hello/paper_weak-exchange-phase-separation-t-j-model-square-lattice/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-24, 10:00 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25595404}{doi:10.5281/zenodo.25595404} (latest \href{https://doi.org/10.5281/zenodo.25595403}{25595403}) \textperiodcentered{} \href{https://github.com/david44hello/paper_weak-exchange-phase-separation-t-j-model-square-lattice/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\setcounter{footnote}{2}
+
+\section{Introduction and results}\label{sec:results}
+\subsection{The model and the question}
+Let $\Lambda=(\Z/L\Z)^2$ with $L$ even, and $N=L^2$. The $t$-$J$ model describes electrons with spin $\frac12$ on $\Lambda$, at most one on every site. We take the hopping amplitude $t=1$. With $h$ holes, that is, $N-h$ electrons, the Hamiltonian is
+\[
+ H_{tJ}=-\sum_{\langle x,y\rangle,\sigma}\Pi\big(c^\dagger_{x\sigma}c_{y\sigma}+c^\dagger_{y\sigma}c_{x\sigma}\big)\Pi-J\sum_{\langle x,y\rangle}P_{xy},\qquad J>0 ,
+\]
+where $\Pi$ is the projection onto the states without doubly occupied sites, and $P_{xy}$ is the projection $\frac14-\Sb_x\cdot\Sb_y$ onto the singlet if both sites carry an electron, and zero otherwise. Let $F_h$ be the lowest energy with $h$ holes. The function
+\[
+ e_J(\delta)=\lim\frac{F_h-F_0+4h}N\qquad(L\to\infty,\ h/N\to\delta)
+\]
+is convex on $[0,1]$, $e_J(0)=0$ and $e_J\ge0$. Let $\mu_J=e_J'(0+)$.
+
+Emery, Kivelson and Lin \cite{EKL} argued that a lightly doped antiferromagnet is not a homogeneous state, but separates into a phase without holes and a phase that is rich in holes. In the thermodynamic limit this means that $e_J$ is \emph{affine} on an interval $[0,\delta_J]$ with $\delta_J>0$. For the square lattice, the case of the copper oxide planes, this question has been discussed for a long time with numerical methods, with different answers at small $J/t$, see Section~\ref{sec:related}. In \cite{J} we proved phase separation at every small fixed $J$ for the simple cubic lattice. Here we do this for the square lattice.
+
+\subsection{Results}
+Let $a$ be the limit of $-F_0/(JN)$, the largest possible density of singlets, $R=J^{-1/4}$, and
+\begin{equation}\label{eq:constants}
+ \rho_*=\Big(\frac a{2\pi}\Big)^{1/2},\qquad\kappa_2=4\pi\rho_* .
+\end{equation}
+Here $\rho_*R^{-2}=\rho_*J^{1/2}$ is the density for which free spinless holes on a region without singlets have the lowest energy per hole, to leading order as $J\to0$, and this energy is $\kappa_2J^{1/2}$. The numerical value $a\approx1.169$ from \cite{Sandvik}, which is not a rigorous bound, gives $\rho_*\approx0.431$ and $\kappa_2\approx5.42$. The density $\rho_*(J/t)^{1/2}$ of the second phase was found by Emery, Kivelson and Lin \cite{EKL} with a variational ansatz, similar to an argument of Ioffe and Larkin \cite{IL}, and by Eisenberg, Berkovits, Huse and Altshuler \cite{EBHA} with a semiclassical one. We prove that this value is right.
+
+\begin{theorem}\label{thm:main}
+Let $d=2$. For every $0<\nu<1$ there is $J_\nu>0$ such that for every fixed $0<J\le J_\nu$
+\[
+ e_J(\delta)=\mu_J\,\delta\qquad\text{for all }0\le\delta\le(1-\nu)\rho_*J^{1/2} .
+\]
+\end{theorem}
+Let $\delta_J$ be the largest number with $e_J(\delta)=\mu_J\delta$ on $[0,\delta_J]$.
+\begin{corollary}\label{cor:limit}
+As $J\to0$, $\mu_JJ^{-1/2}\to\kappa_2$ and $\delta_JJ^{-1/2}\to\rho_*$.
+\end{corollary}
+\begin{proof}
+By \cite[Theorem 1.1]{V}, which holds for $d=2$, for every $\zeta>0$ and small $J$ we have $e_J(\delta)\ge(\kappa_2-\zeta)J^{1/2}\delta$ for all $\delta$, and $e_J(\delta)\le\kappa_2J^{1/2}\delta$ for $\delta\le\rho_*J^{1/2}$. This and Theorem~\ref{thm:main} give the first claim, and the lower limit of $\delta_JJ^{-1/2}$ is at least $\rho_*$. Assume that $\delta_J\ge cJ^{1/2}$ with $c>\rho_*$ for a sequence $J\to0$, and let $\delta=cJ^{1/2}$. The energy per site of $H_{tJ}$ is $-aJ-4\delta+e_J(\delta)$, and it does not increase with $J$, because $P_{xy}\ge0$. We compare $J$ with $(1+\xi)J$, $\xi>0$. Since $e_J(\delta)=\mu_J\delta=(\kappa_2c+o(1))J$ and $e_{(1+\xi)J}(\delta)\ge(\kappa_2c(1+\xi)^{1/2}-o(1))J$, we get $-a(1+\xi)+\kappa_2c(1+\xi)^{1/2}\le-a+\kappa_2c$. We divide by $\xi$ and let $\xi\to0$. This gives $\frac12\kappa_2c\le a=\frac12\kappa_2\rho_*$, a contradiction.
+\end{proof}
+
+The next theorem says that the holes really are distributed in this way.
+\begin{theorem}\label{thm:space}
+Let $d=2$, $0<\nu<1$ and $0<J\le J_\nu$. For every $\varepsilon>0$ there are $\ell$ and $L_0$, depending on $J$, $\nu$, $\varepsilon$, such that the following holds. Let a torus of side $L\ge L_0$ be divided into squares of side $\ell R$, up to a remainder that has at most the fraction $\varepsilon$ of the volume. In every ground state of $H_{tJ}$ with $h\le(1-\nu)\rho_*R^{-2}N$ holes, for a suitable translation of the squares, the expected fraction of the squares in which the number of the holes lies between $\varepsilon\rho_*\ell^2$ and $(1-\nu)\rho_*\ell^2$ is at most $\varepsilon$.
+\end{theorem}
+
+\subsection{What the results do not say}
+We do not compute a value of $J_\nu$. So the theorems do not decide the numerical controversy at the values of $J/t$ that are typical for the copper oxides. Theorem~\ref{thm:space} does not say that the holes form one connected region, or what the shape of this region is. At a fixed $J$ we do not determine the spins in the phase with holes. In the limit $J\to0$ it is a ferromagnet, see \cite{G,III}. The model does not contain a Coulomb repulsion between the holes at large distances. The Hubbard model at a fixed large $U$ is not covered.
+
+\subsection{What is new compared with three dimensions}\label{sec:new}
+The proof in \cite{J} has two parts. In the first one the holes are counted in cubes, and contours separate the cubes that are full, with nearly the density $\rho_*R^{-d}$, from the others. The labels are read on infinitely many scales, so that at a fixed $J$ no error per volume is left. This part holds in two dimensions, up to the calculation of the energy near a contour. In the second part two states are joined along a surface, with explicit local bounds for the price, which is small compared with the surface tension at the places where both states have a low energy. For this the entangled spins behind the surface are replaced by a classical texture, whose direction at the surface is given by the spins of the first state. The lattice is divided into cells of side $l$, and the spins of a cell have a direction with an uncertainty of the order $l^{-d/2}$. This has to be small enough that a hole can hop through the surface, which needs $l^{-d}\ll R^{-1}$. On the other hand a hole that comes to the surface should not see a flipped spin on the last steps, which needs $l^2\ll R$. For $d=3$ there is room between the two conditions, and for $d=2$ there is none.
+
+We solve this as follows.
+\begin{enumerate}[leftmargin=1.7em]
+\item \emph{A larger window for the direction} (Section~\ref{h:sec:surface}). The cells are small, $l\ll R^{1/2}$, but the new spins at the surface get the mean direction of all cells in a window of side $\varrho\approx(KR)^{1/2}$ with a large constant $K$. The uncertainty of this mean is $(KR)^{-1}$, which is small enough. In the calculation the terms of first order cancel exactly (Lemma~\ref{h:lem:hop}).
+\item \emph{Singlets next to a hole} (Section~\ref{h:sec:singlets}). Now the spins in the window have to be parallel with the same accuracy. The known estimate, which moves the hole around a closed loop, gives an error of the order $\varrho^2$ times the kinetic energy, and this is too large by the factor $K$. We show that only a part of the kinetic energy enters: the energy $G$ of the flipped spins, which is what the kinetic energy has in excess of the energy of one hole in a texture. The reason is an exact identity. The amplitudes for a flipped spin at the different sites of a cell have the sum zero, so a flipped spin can be compared with itself at another place.
+\item \emph{Cells of nearly every size} (Section~\ref{h:sec:large}). For the second step the sharp reduction to one hole, which was proved in \cite{III} for $l\ll R^{1/2}$, is needed for cells of the side of the window, with a part of $G$ left over. We prove it for all cells between $R^{1/3+c}$ and $R^{1-c}$. In place of the values of the wave function on lattice lines we use its means over cells, for which the flipped spins inside of the cells do not matter.
+\item \emph{Payment} (Sections~\ref{sec:onebody2} and \ref{sec:leaf2}). The price of the joined state now contains the excess of the kinetic energy near the surface. It is paid by the first part: half of the kinetic energy near a contour is resolved with small cells and the other half with large ones, and the second half gives the energy of one hole in a texture and in addition the excess.
+\item \emph{No readings of the exchange} (Section~\ref{sec:used}). In \cite{J} the regions with a small exchange energy were found by reading this energy in every cell. We show that the labels of the spins already contain this information. This also simplifies the proof for $d=3$.
+\item \emph{Cut-offs} (Section~\ref{sec:reduction2}). In \cite{J} a term from the cut-off functions was compensated because $\alpha\ge\frac12$. For $d=2$ we have $\alpha<\frac12$, and we use \eqref{eq:cutQ2} instead.
+\end{enumerate}
+
+\subsection{Related work}\label{sec:related}
+See \cite{J} for the history of the problem, for other rigorous results on phase separation, and for contour arguments. We only mention what concerns two dimensions.
+
+\emph{Numerical work.} The studies of the $t$-$J$ model on the square lattice came to different conclusions about small $J/t$. Phase separation at all values of $J/t$ was proposed in \cite{EKL}, by a combination of asymptotic arguments and the diagonalization of small clusters, and concluded by Hellberg and Manousakis \cite{HM} from Monte Carlo calculations down to $J/t\approx0.1$. A variational study \cite{Ivanov} found it at $J/t=\frac13$, and exact diagonalization together with semiclassical calculations \cite{EBHA} found it for $J\ll t$ at sufficiently low doping. In other studies phase separation occurs only above a finite value of $J/t$, between about $0.5$ and $1.2$ \cite{Kohno,SCL,CBS,PL}, or a striped or a uniform state is preferred over phase separation at the values of $J/t$ that are typical for the copper oxides \cite{WS,HBS,CRT}. Most of these studies work at $J/t\gtrsim0.3$ or at a finite doping, away from the regime $J/t\to0$. Theorem~\ref{thm:main} shows that there is phase separation for all sufficiently small $J/t$. It does not say anything about intermediate values.
+
+\emph{Proofs.} Phase separation, or segregation, at a fixed large repulsion was proved away from half-filling, also for $d=2$, for the Falicov--Kimball model by Freericks, Lieb and Ueltschi \cite{FLU}, and for the Hubbard model in which one spin species has a much smaller hopping amplitude than the other by Ueltschi \cite{Ueltschi}. For $J\to0$ together with the density of holes, the energy of the $t$-$J$ model on the square lattice was found to leading order in \cite{III}. For large $J$ see the arguments in \cite{KEL} and the proof in \cite{XJ}. We know of no earlier proof of phase separation at a fixed small $J/t$ in two dimensions.
+
+\section{What is used from the three-dimensional case}\label{sec:used}
+\subsection{Contours}\label{sec:contours2}
+\emph{Sections 2 and 3 of \cite{J} are written for a general dimension $d$, and they hold for $d=2$.} The dimension enters there through $d\le3$ in \cite[Lemma 3.2]{J}, through the isoperimetric inequality, which gives $b^{1/2}$ in place of $b^{2/3}$, through the result \cite[Theorem 1.1]{V} for $J\to0$, which holds for $d=2$ and $d=3$, and through the number $2^{-d}$, which is $\frac14$ here in place of $\frac18$, so a cube that contains a hole is still not void. We repeat what we need.
+
+Lengths are measured in units of $R=J^{-1/4}$ and energies in units of $R^{-2}$. The volume of $\Lambda$ is $V=NR^{-2}$, and $v(A)=R^{-2}\abs A$ for sets of sites. A state is an antisymmetric function $f$ of the positions $X=(x_1,\dots,x_h)$ of the holes, whose values are states of the spins at the other sites, as in \cite[Section 2]{I}, and for a hole $i$ we write $X=(\hat X;x)$. For a set $A$ of sites let $k_A$ be the kinetic energy of the bonds in $A$, $\cK_A=R^2k_A$, $n_A$ the mean number of the holes in $A$, and
+\[
+ \cG_A(f)=\cK_A+a\,v(A)-R^{-2}\sum_{\langle x,y\rangle\subset A}\langle P_{xy}\rangle-m\,n_A .
+\]
+Here $m$ is the slope of a supporting line of the energy per volume at the density $\rho_0=(1-\nu)\rho_*$. The minimum of $\cG_\Lambda$ is $-(p+o(1))V$ with $p\ge0$ as $L\to\infty$, we have $m\to\kappa_2$ and $p\to0$ as $J\to0$, and $\Psi$ is a sequence of states with $h/V\to\rho_0$ and $\cG_\Lambda(\Psi)=-(p+o(1))V$. It is enough to show that $p=0$.
+
+Let $b=\nu/8$, which may be assumed to be small. The torus is divided into squares $Q$ of side $s_1$, which we call \emph{cubes} as in \cite{J}, and $\chi_Q^2$ is the partition of unity of \cite[Section 3.1]{J}. Let $n_Q(X)=\sum_i\chi_Q(x_i)^2$ and $u_Q=n_Q/(\rho_*s_1^2)$. In \cite[Section 3]{J} a state is decomposed into components $\theta_\lambda f$, where $\lambda$ runs over the leaves of a tree. In a leaf every cube belongs to exactly one of the sets $\sF$ (full, or not read), $\sM$ (mixed), $\sO$ (occupied) and $\sV$ (void), and $\sN=\sM\cup\sO\cup\sV$. On the support of $\theta_\lambda$, with $b_1'=\frac34b$,
+\begin{itemize}[leftmargin=1.4em]
+\item a cube of $\sF$ that was read satisfies $1-b\le u_Q\le2+b$,
+\item a mixed cube satisfies $\frac b8\le u_Q\le1-b_1'$ or $u_Q\ge2+b_1'$, and in each leaf it is fixed which of the two holds,
+\item an occupied cube satisfies $n_Q\ge\frac1{32}$ and $u_Q\le\frac b4$, and there is no hole in a void cube,
+\item all cubes at a distance of at most $M$ cubes from $\sN$ have been read.
+\end{itemize}
+Here $M$ is a number that is chosen before $s_1$. Let
+\[
+ \Pay=\sum_{Q\in\sM}(1+u_Q)+\#\{(Q,Q')\text{ neighbors},\ Q\in\sF,\ Q'\in\sO\cup\sV\}+s_1^{-2}\,\#\sO .
+\]
+\begin{proposition}[Energy of a leaf, $d=2$]\label{prop:leaf2}
+There are absolute constants $b_*$, $c_*>0$ such that for every $b\le b_*$ there are $M$, $s_*$ and, for every $s_1\ge s_*$, a number $R_*$, bounded for bounded $s_1$, with the following property. Let $R\ge R_*$ be fixed. For every leaf $\lambda$ and every normalized state $f$ on the support of $\theta_\lambda$
+\[
+ \cG_\Lambda(f)\ge-p\,\big(V-s_1^2\,\#\sN\big)+c_*b^{1/2}s_1\,\langle\Pay\rangle_f-o(1)V\qquad(L\to\infty),
+\]
+uniformly in the leaves and the states for a fixed number of scales.
+\end{proposition}
+\emph{This is \cite[Proposition 3.5]{J} for $d=2$, and Theorems~\ref{thm:main} and \ref{thm:space} follow from it with the proofs in \cite[Section 3.5]{J}, word for word.} The rest of this paper is the proof of Proposition~\ref{prop:leaf2}.
+
+\subsection{Labels of the spins, and the places with a small exchange}\label{sec:noread}
+Let $\cP$ be a partition of $\Lambda$ into cells $D$ with sides between $l$ and $2l$, as in \cite[Section 8.1]{J}. A label $\omega=(\chi_D,B_D)_D$ consists of a unit vector $\chi_D\in\C^2$ modulo phases and a set $B_D\subset D$ for every cell, and $f_\omega(X)=\ip{\bigotimes_Db_{\chi_D,B_D}}{f(X)}$ as in \cite[Section 4.1]{I}. If a cell has $n$ spins, the label with $\abs{B_D}=\nu$ belongs to the total spin $\frac n2-\nu$ of the cell. In \cite{J} the label contains also readings $s$ of the exchange energy of the cells, and a set $\Omega_\sigma$ of cells with a small reading. \emph{Here there are no readings.} We fix a small number $\tau_0>0$ and put
+\begin{equation}\label{eq:Omega}
+ \Omega_\omega=\text{ the union of the cells $D$ with }\abs{B_D}\le\tau_0\abs D .
+\end{equation}
+\begin{lemma}\label{lem:noread}
+Let $D$ be a cell with $n$ spins and $\nu\le\frac n2$. For every state
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item on the total spin $\frac n2-\nu$ of $D$ we have $\sum_{\langle x,y\rangle\subset D}P_{xy}\le4\nu$,
+\item the projection onto the total spins $\frac n2-\nu$ with $\nu>\tau_0\abs D$ is at most $2\tau_0^{-2}\abs D^{-2}\sum_{\{p,q\}\subset D}P_{pq}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) The bonds in $D$ are the union of $4$ matchings, two for each direction. The projections $P_{xy}$ of one matching commute with each other and with the total spin of $D$. On a common eigenvector with exactly $m'$ of them equal to one, $m'$ disjoint pairs of spins are in the singlet state. So its total spin is at most $\frac n2-m'$, and $m'\le\nu$. (b) By \cite[Lemma 3.4]{I} the sum over the pairs is at least $\frac14n\nu$ on the total spin $\frac n2-\nu$, and $n\ge2\nu>2\tau_0\abs D$.
+\end{proof}
+The projections onto the total spins of the cells commute with the positions of the holes, with the exchange inside of the cells and with each other, and $\nu=\abs{B_D}$ in the label is the value of this total spin. So in the mean over the labels, with the weights $\norm{f_\omega}^2$, the exchange inside of a cell in $\Omega_\omega$ is at most $4\tau_0\abs D$, and without this condition it is at most $(a+\frac Cl)\abs D$. By (b) and the loops of \cite[Lemma 2.1]{I} the mean number of the holes outside of $\Omega_\omega$ in a set $A$ is at most $C_{\tau_0}(l/R)^2\cK_{A^+}$, where $A^+$ is the neighborhood of $A$ of the size $1$. These are the two facts for which the readings are used in \cite{J}. The set $\Omega_\omega\cap A$ is determined by the labels of the cells that meet $A$, which is what \cite[Lemma 12.1]{J} needs. So everything that we use from \cite{J} holds with $\Omega_\omega$ in place of $\Omega_\sigma$, and without the sums over $s$ and the errors in \cite[Lemma 8.2]{J}. This remark holds for $d=3$ too, with $6$ matchings.
+
+\subsection{Conventions for Sections \ref{h:sec:large} to \ref{h:sec:joining}}\label{h:sec:conv2}
+$C,c>0$ are universal constants, $C_b$, $C_\delta$ and so on may depend on the parameters in the index, and $\epsilon_R\to0$ as $R\to\infty$ for fixed other parameters. As in \cite[Section 6.1]{III} $C_\kappa$ denotes a constant $C_b$ times a power of $\kappa^{-1}$ with a fixed exponent. So it grows at most as a fixed power of $\log R$. Sections \ref{h:sec:large} and \ref{h:sec:singlets} use the lattice units. We use Sections 4 to 9 of \cite{III} and their notation, with $\varepsilon=1/R$, in particular the numbers $\delta$, $n_0$, $\eta$, $b$, $s_0$, $\kappa=(\log l)^{-3}$, $w_0=C_0/(\delta^3l)$ from \cite[Section 6.1]{III}, the classes of bonds and the walls of weak type from \cite[Section 6.2]{III}, the operator $M$ of \cite[Lemma 5.2]{III}, the functions $m^a_B,d^a_B$ of \cite[(5.6)]{III}, $N_D$ and $J_{DD'}$ of \cite[(7.1), (7.10)]{III} and the form $\bar{\mathcal Q}$ of \cite[(4.2)]{III} with a fixed number $\alpha\in[0.466,\alpha_2)$. The number $\delta$ may be chosen as small as we want, and $b$ is large depending on $\delta$. In Sections \ref{h:sec:large} to \ref{h:sec:surface} $b$ is this number of \cite{III}, and not $\nu/8$. Only in Section~\ref{h:sec:surface} $b(x)$ is a length, and there we write $b_0$ for the number of \cite{III}.
+
+\emph{Functions with a cut-off.} Let $s_1\ge1$ and let $\chi:\Lambda\to[0,1]$ have a Lipschitz constant of at most $C/(s_1R)$. We fix the number $i$ of one hole and put $g(\hat X;x)=\chi(x)f(\hat X;x)$. The one-hole identities, label estimates and path estimates of \cite[Sections 5 to 9]{III} hold for $g$ at fixed $i,\hat X$, because they are statements about functions of the position $x$ of one hole. Estimates that use the exclusion of many holes are instead supplied by \eqref{h:eq:crowded} and \eqref{h:eq:badwalls} below. In sums over pairs of sites we set $P_{pp}=0$, and a term $P_{pq}$ is also zero if one of the two sites is a hole. Let $k$ be the kinetic energy of $g$, summed over $i$, that is, the sum over $i$, $\hat X$ and the bonds of $\norm{g(\hat X;y)-U_{yx}g(\hat X;x)}^2$, or of $\norm{g(\hat X;x)}^2$ if $y\in\hat X$. Let $n=\sum\norm g^2$, and let $n_\chi$ be the mean number of the holes of $f$ in the support of $\chi$ and at a distance of at most $R$ from it. We write
+\[
+ \mathsf e=R^{-2}\,(n+s_1^{-2}n_\chi) .
+\]
+
+\section{Cells of nearly every size}\label{h:sec:large}
+Let $c_1>0$ be fixed and $R^{\frac13+c_1}\le l\le R^{1-c_1}$. The integers $n_0$ and $s_0$ in the form $\bar{\mathcal Q}$ may be any numbers with
+\begin{equation}\label{h:eq:s0}
+ n_0\ge\delta^{-3},\qquad R^{1-\frac12c_1}\le s_0\le R,\qquad L\ge2^{n_0+3}s_0 .
+\end{equation}
+We consider partitions of $\Lambda$ into cells with sides between $l$ and $2l$ as in \cite{III}, and $\E_{\rm tr}$ is the mean over their translations. For fixed $i$, $\hat X$ and $\omega$ we call a cell $D$
+\begin{itemize}[leftmargin=1.4em]
+\item \emph{crowded}, if a hole of $\hat X$ lies in $D$,
+\item \emph{dense}, if it is not crowded and $\abs{B_D}>4\kappa^2\abs D$,
+\item \emph{regular}, if it is not crowded and $\abs{B_D}\le\kappa^2\abs D$.
+\end{itemize}
+A cell that is not crowded and has $\kappa^2\abs D<\abs{B_D}\le4\kappa^2\abs D$ belongs to none of these classes. Its energy is counted in $k_{\rm in}$ and its weight in $W_{\rm irr}$.
+A hop of the hole inside of $D$ does not change $\abs{B_D}$. So the part of $k$ from the bonds inside of the cells is a sum $k_{\rm in}+k_{\rm dense}+k_{\rm cr}$, where $k_{\rm cr}$ and $k_{\rm dense}$ are the parts for a hole in a crowded or dense cell. Let $G$ be the sum of the numbers $G_D$ of \cite[(5.7)]{III} over $i$, $\hat X$ and the labels of the other cells, where $D$ is not crowded, and only sets $B$ with $\abs B+1\le4\kappa^2\abs D$ occur. Let
+\[
+ \cX=G+k_{\rm dense}+k_{\rm cr} .
+\]
+As in \cite[(9.1)]{III} let $F_\omega(\hat X;x)=\bar\chi_{D(x)}g_\omega(\hat X;x)$.
+
+\begin{theorem}\label{h:thm:large}
+For the fixed $c_1>0$, every small $\delta>0$, all $n_0,s_0$ as in \eqref{h:eq:s0} and $R\ge R_0(\delta,c_1)$
+\[
+ (1+C\delta)\,\E_{\rm tr}k\ \ge\ \E_{\rm tr}\sum_i\sum_{\hat X}\int\bar{\mathcal Q}[F_\omega(\hat X;\cdot)]\dd\omega+(\alpha_2-\alpha)\,\E_{\rm tr}\cX-C\delta\,\mathsf e .
+\]
+\end{theorem}
+This is \cite[(10.3)]{III} for larger cells, with a part $\cX$ of the energy left over. We prove it with the threshold $\delta$ in the definition \cite[(4.1)]{III} of the matrix $A(x,y)$. \emph{From now on, in all other places, this threshold is a fixed universal number $\delta_1<\frac18$.} The matrix $A(x,y)$ does not increase if the threshold increases, because $\alpha+\frac\theta2(P(x)+P(y))\le1$. So the theorem also holds for the threshold $\delta_1$ and every $\delta\le\delta_1$, with the same constants. In the proof in \cite{III} the bound $l^2\ll R$ is used only for the marked sites: a line of the lattice of the length $R$ must not meet a flipped spin next to the hole. We avoid this if we replace the values on lines by means over cells. Flipped spins inside of a cell do not matter for these means.
+
+\subsection{Two known estimates}
+\emph{Two holes.} Let $\Omega_{\rm cr}$ be the event that the hole number $i$ lies in a crowded cell. Then
+\begin{equation}\label{h:eq:crowded}
+ \sum\one_{\Omega_{\rm cr}}\norm g^2\le Cl^2\big(k_{\rm cr}+(s_1R)^{-2}n_\chi\big),
+\end{equation}
+where the sum runs over $i$, $\hat X$ and $x$. In fact, for $f$ in place of $g$ and one cell $D$ this follows from \cite[Lemma 2.1]{G}: a cell with $m\ge2$ holes has at least the kinetic energy $cl^{-2}m$. If $\chi\ge\frac12\max_D\chi$ on $D$, we use $\norm{\chi(y)a_1-\chi(x)a_2}^2\ge\frac12\chi(x)^2\norm{a_1-a_2}^2-(\chi(x)-\chi(y))^2\norm{a_1}^2$ for every bond. Otherwise $\chi\le Cl/(s_1R)$ on $D$, and the claim is clear.
+
+\emph{Bad walls.} Let $W_{\rm nw}$ be the sum over $i,\hat X,x$ and the integral over $\omega$ of $\norm{g_\omega(\hat X;x)}^2$, where $x$ lies in a regular cell that has a wall which is not of weak type, and let $W_{\rm irr}$ be the same for the $x$ in cells that are not regular. Then
+\begin{equation}\label{h:eq:badwalls}
+ \E_{\rm tr}(W_{\rm nw}+W_{\rm irr})\le C_\kappa\,l^2\,(k+\mathsf e) .
+\end{equation}
+This is shown as \cite[Proposition 6.1]{III}: a hole in one of the neighbors of the cell of $x$ is estimated as in \eqref{h:eq:crowded} with \cite[Lemma 2.2]{I}. The labels with more than $\kappa^2\abs D$ flipped sites in one of the two cells have at most the weight $C\kappa^{-2}l^2k$ by \cite[Lemma 3.4]{I} and \cite[Lemma 2.1]{I}. The labels with $t(\chi_D,\chi_{D'})>\kappa^2$ have at most the weight $C\kappa^{-2}l^2k+C\kappa^{-4}l^{-4}n$, see case (d) in the proof of \cite[Proposition 4.1]{I}, and $l^{-6}\ll R^{-2}$. If more than $\kappa l$ flipped sites lie near the wall, the weight is at most $(\kappa l)^{-1}Cl^{-2}\sum_{y,p}\ip g{P_{yp}g}$, where $y$ runs over the at most $C_bl$ sites near the wall. For given $x$ and $y$ the probability that $y$ lies near a wall is at most $C_b/l$. So this gives at most $C_b\kappa^{-1}l^2k$.
+
+\subsection{Means over the region between two middles}
+We fix $i$, $\hat X$, $\omega$, a coordinate direction $\bs e_a$ and a row of cells $D_j$, $j\in\Z$, in this direction, on the covering of the torus as in \cite[Section 9]{III}. All cells of the row have the same cross-section $\cS$, an interval with $\abs\cS\ge l$ sites, and we call the lattice lines $\{(m,c):m\in\Z\}$, $c\in\cS$, the lines of the row. The phases of the $\chi_j=\chi_{D_j}$ are chosen such that $\ip{\chi_{j-1}}{\chi_j}\ge0$ along the row. The wall $j$ separates $D_{j-1}$ and $D_j$, $p_j$ is the middle of $D_j$, $I_j=\{p_{j-1},\dots,p_j-1\}$ and $\ell_j=\abs{I_j}$. The middle divides a cell into two halves.
+
+\emph{Filled gaps.} Let $D$ be a regular cell. On a line $c$ in one half of $D$ let $\cN_1$ be the set of the sites with a distance of at most $2b$ from $B_D$. As in Step 3 of the proof of \cite[Proposition 8.5]{III}, but for each half alone, we extend this part of the line by reflections, and let $\cI$ be the set of the maximal dyadic intervals $I$ with $\abs{I\cap\cN_1}>\frac14\abs I$. Let $\hat I\supset I$ be the dyadic interval of twice the length, so at least $\frac34$ of its sites do not belong to $\cN_1$. For a function $u$ on $D\setminus B_D$ let $\tilde u(x)$ be the mean of $u$ over the sites of $\hat I\setminus\cN_1$, if $x\in I\in\cI$, and $\tilde u(x)=u(x)$ at the other sites. This is used only on the lines whose halves each contain at most $\frac14$ of their sites in $\cN_1$, in particular on all good lines, so that the intervals $\hat I$ exist. On the other lines let $\tilde u=u$. The line $c$ is \emph{good} for the wall $j$ of weak type, if in all four halves of $D_{j-1}$ and $D_j$ the set $\cN_1$ has at most $\delta^4l(\log l)^{-4}$ sites, if there is no flipped site in the distance $4b$ from its wall bond, and if its distance from the ends of $\cS$ is larger than $2b$. Let $\cS_j\subset\cS$ be the set of the good lines. As in Step 1 of the proof of \cite[Proposition 8.5]{III}
+\begin{equation}\label{h:eq:goodlines}
+ \abs{\cS\setminus\cS_j}\le\vartheta\abs\cS,\qquad\vartheta=C_b\,\delta^{-4}(\log l)^{-2} ,
+\end{equation}
+because there are at most $C_b\kappa^2l^2$ sites in the sets $\cN_1$, at most $\kappa l$ flipped sites near the wall, and $\kappa=(\log l)^{-3}$. For a function $u$ on $(D_{j-1}\setminus B_{D_{j-1}})\cup(D_j\setminus B_{D_j})$ let
+\[
+ \fA_ju=\frac1{\ell_j\abs{\cS_j}}\sum_{c\in\cS_j}\sum_{m\in I_j}\tilde u(m,c) .
+\]
+This is a linear functional $\sum_xa_j(x)u(x)$ with $a_j\ge0$ and $\sum_xa_j(x)=1$, which depends only on the sets $B$ and $\hat X$, and only the values in $I_j\times\cS$ occur. We have $a_j=a^0+a^1$, where $a^0=(\ell_j\abs{\cS_j})^{-1}$ or $0$, and $a^1$, which comes from the filled gaps, has the sum at most $C\delta^4(\log l)^{-4}$ and the values at most $C(\log l)l^{-2}$, since every site lies in at most $C\log l$ of the intervals $\hat I$. So by the Cauchy--Schwarz inequality
+\begin{equation}\label{h:eq:jensen}
+ \norm{\fA_ju}^2\le(1+C\delta)\frac1{\ell_j\abs\cS}\sum_{x\in I_j\times\cS}\norm{u(x)}^2 ,
+\end{equation}
+where we put $u=0$ on the sets $B$. For a regular cell $D$ let $A_D$ be the mean of $g_\omega$ over $D\setminus B_D$.
+
+\begin{lemma}\label{h:lem:coarse}
+Let $R$ be large. All sums include the sum over $i$, $\hat X$, the directions $a$ and the rows, and the integral over $\omega$. Let $w=l^{-1}\sum_{\rm weak}\norm{D^\omega g_\omega}^2$, a sum over the weak wall bonds.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item $\displaystyle\sum_D\sum_{x\in D\setminus B_D}\norm{g_\omega(x)-A_D}^2\le Cl^2k$ and $\displaystyle\sum_D\abs{B_D}\norm{A_D}^2\le Cl^2k$, where $D$ runs over the regular cells.
+\item $\displaystyle\sum_j\big(\norm{A_{D_{j-1}}-\fA_jg_\omega}^2+\norm{A_{D_j}-\fA_jg_\omega}^2\big)\le C(k+w)$, where $j$ runs over the walls of weak type.
+\item With $\ell'_j=\frac12(\ell_j+\ell_{j+1})$ and the sum over all $j$ for which the walls $j$ and $j+1$ are of weak type
+\[
+ \sum_j\frac{\abs\cS}{\ell_j'}\norm{\fA_{j+1}g_\omega-\fA_jg_\omega}^2\le(1+C\delta)\sum_{{\rm free}^*}\norm{DMg_\omega}^2+C\delta\,k+C\delta^{-1}w .
+\]
+On the right side only the bonds in regular cells occur.
+\item The sum over the same $j$ of $\norm{\fA_{j+1}N_{D_j}-\fA_jN_{D_j}}^2$ is in the mean over the translations at most $Cl^{-2}k+Cl^{-6}n$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) The first claim is \cite[Corollary 8.3(a)]{III}. By \cite[Lemma 3.4]{I} the integral of $\abs{B_D}\norm{g_\omega(x)}^2$ is at most $Cl^{-2}\sum_{\{p,q\}\subset D}\ip g{P_{pq}g}$, so by \cite[Lemma 2.1]{I} the sum over $x$ of $l^{-2}\abs{B_D}\norm{g_\omega(x)}^2$ is at most $Cl^2k$. Since $\norm{A_D}^2\le Cl^{-2}\sum_{x\in D}\norm{g_\omega(x)}^2$, the second claim follows.
+
+(c) Let $u=g_\omega$ and let first $c$ be a line that is good for both walls. Let $\eta_j(m)=(m-p_{j-1}+1)/\ell_j$ for $m\in I_j$ and $\eta_j(m)=1-(m-p_j+1)/\ell_{j+1}$ for $m\in I_{j+1}$. Then
+\[
+ \frac1{\ell_{j+1}}\sum_{m\in I_{j+1}}\tilde u(m,c)-\frac1{\ell_j}\sum_{m\in I_j}\tilde u(m,c)=\sum_{m\in I_j\cup I_{j+1}}\eta_j(m)\big(\tilde u(m+1,c)-\tilde u(m,c)\big) ,
+\]
+the sum of $\eta_j(m)$ over $m$ is $\ell_j'$, and for every $m$ the sum of $\eta_j(m)$ over $j$ is one. If $m$ and $m+1$ do not belong to intervals of $\cI$ and lie in the same cell, then the bond is free and has a distance of more than $b$ from all cubes $Q(y)$ around isolated sites, so $Mu=u$ there. We call these differences regular. Inside of an interval of $\cI$ the difference is zero. The others are the wall bonds, and jumps between two neighboring intervals, or between an interval and a site, in the same cell. If the end $x\notin\cN_1$ of a wall bond lies in an interval $I\in\cI$, we write $\tilde u(x)=u(x)+(\tilde u(x)-u(x))$ and count the second part as a jump between $I$ and the site $x$. The jumps are estimated as in Step 3 of the proof of \cite[Proposition 8.5]{III}, with the paths of \cite[Lemma 8.1(a)]{III} in place of (b). For these paths \cite[Lemma 8.2]{III} holds with the same proof, because a given edge occurs for at most $C$ sets $B$ if the ends are given. For the new kind of jump the edge determines the line up to $C$ possibilities, and then the interval $I$ of a given length that contains the end of the wall bond. The two halves of a cell have different dyadic partitions, so a jump can also connect an interval on the left of the middle with one on the right. On a given line there is only one such pair if the lengths are given, and so the count is the same. So
+\begin{equation}\label{h:eq:jumps}
+ \Big(\sum_{\rm jumps}\norm{\,\cdot\,}\Big)^2\le C\delta^4l\ \cE_c ,
+\end{equation}
+where the sum of $\cE_c$ over all good lines and cells, and over the sets $B$, is at most $Ck$. The Cauchy--Schwarz inequality with the weights $\eta_j$ gives for the square of the norm of the difference on the line $c$ at most
+\[
+ (1+\delta)\,\ell_j'\sum_{\rm regular}\eta_j(m)\norm{Du(m,c)}^2+C\delta^{-1}\delta^4l\,\cE_c+C\delta^{-1}\sum_{\rm wall\ bonds}\norm{D^\omega u}^2 .
+\]
+We take the mean over the lines in $\cS_j\cap\cS_{j+1}$, whose number is at least $(1-2\vartheta)\abs\cS$, multiply with $\abs\cS/\ell_j'\le C$ and sum over $j$. This gives the right side of the claim, for the means over $\cS_j\cap\cS_{j+1}$. For a function $\tilde u_c$ of $c\in\cS_j$ the squared difference of the means over $\cS_j$ and over $\cS_j\cap\cS_{j+1}$ is at most $C\vartheta$ times the mean of $\norm{\tilde u_c-A}^2$, for every constant $A$. We take $A=A_{D_j}$ and use (b) (the proof of (b) below uses only the estimate on one line, and not the claim (c)) and
+\begin{equation}\label{h:eq:filled}
+ \sum_{x\in D\setminus B_D}\norm{\tilde u(x)-A_D}^2\le C\log l\sum_{x\in D\setminus B_D}\norm{u(x)-A_D}^2 .
+\end{equation}
+So with (a) the squared errors are at most $C\vartheta\log l\,(k+w)$; combining them with the main term by Cauchy--Schwarz with weights $1+\delta$ and $1+\delta^{-1}$ contributes at most $C\delta^{-1}\vartheta\log l\,(k+w)$, and $\delta^{-1}\vartheta\log l\to0$.
+
+(b) We compare the means of $\tilde u$ over $c\in\cS_j$ and over the part of $I_j$ in $D_j$ with $A_{D_j}$. The weights $a^0$ are at most $Cl^{-2}$, so with (a) this part is at most $Ck$. For $a^1$ we get in the same way at most $C\delta^4(\log l)^{-4}\log l\,k$. It remains to compare the parts of $I_j$ on both sides of the wall. On every good line the difference of $\tilde u$ at two points is a sum as in (c), with $\eta=1$, so its square is at most $Cl\sum_{\rm regular}\norm{Du}^2+C\delta^4l\cE_c+C\sum\norm{D^\omega u}^2$ with one wall bond. The mean over the lines gives the claim.
+
+(d) The proof of (c), without the sharp constant, uses only the energies on the edges of the graphs in \cite[Section 8.1]{III} and on the weak bonds. By \cite[Lemma 7.1(b)]{III} the function $N_{D_j}$ on $D_{j-1}\cup D_j\cup D_{j+1}$ has at most $Cl^{-2}$ times the energy of $g$ inside of the cells, and by \cite[(7.3)]{III} the sum of $l^{-1}\norm{D^\omega N}^2$ over the weak bonds is in the mean at most $Cl^{-2}k+Cl^{-6}n$. Also (a) holds for $N_{D_j}$ by \cite[Corollary 8.3(c)]{III}, with $k$ in place of $l^2k$ on the right side.
+\end{proof}
+
+\subsection{Sums over a row}
+For walls of weak type let
+\[
+ a_j=\fA_jg_\omega,\qquad\bar N^-_j=\fA_jN_{D_{j-1}},\quad\bar N^+_j=\fA_jN_{D_j},\qquad\bar J_j=\fA_jJ_{D_{j-1}D_j}=z_ja_j+c_j(\bar N^-_j-\bar N^+_j) ,
+\]
+with $c_j=\ip{\chi_{j-1}}{\chi_j}$, $z_j=\ip{\chi_j^\perp}{\chi_{j-1}}$ and $t_j=\abs{z_j}^2$ as in \cite[Section 9]{III}. Let
+\begin{align*}
+ \cE^{\rm c}&=\sum_j\frac{\abs\cS}{\ell_j'}\norm{a_{j+1}-a_j}^2+\alpha\sum_j\frac{\abs\cS}{\ell_j}\norm{\bar J_j}^2,\\
+ \cN^{\rm c}&=\frac l{s_0}\sum_j\big(\norm{\bar N_j^-}^2+\norm{\bar N_j^+}^2\big)+\sum_j\norm{\fA_{j+1}N_{D_j}-\fA_jN_{D_j}}^2 .
+\end{align*}
+In the difference sums, both walls $j,j+1$ are of weak type. In the sums containing $\bar J_j$ or $\bar N_j^\pm$, wall $j$ is of weak type. Let $F^{\rm c}(x)=\bar\chi_DA_D$ for $x$ in a regular cell $D$, and $F^{\rm c}(x)=0$ in the other cells.
+
+\begin{lemma}\label{h:lem:rows}
+Let $l\le\delta^4s_0$ and $L\ge2^{n_0+3}s_0$. For every $i$, $\hat X$, $\omega$ and every row the part of $\bar{\mathcal Q}[F^{\rm c}]$ that belongs to this row is at most
+\[
+ (1+C\delta)\,\cE^{\rm c}+C\Big(\delta+\frac1{\delta^2n_0}\Big)\Big(\cE^{\rm c}+\cE'+\frac{1}{s_0l}W\Big)+C\delta^{-2}\,\cN^{\rm c} ,
+\]
+where $\cE'$ is the sum of $\norm{A_{D_{j-1}}-a_j}^2+\norm{A_{D_j}-a_j}^2$ over the walls of weak type, and $W$ is the sum of $\abs D\norm{A_D}^2$ over the regular cells $D$ of the row that have a wall which is not of weak type.
+\end{lemma}
+\begin{proof}
+We follow \cite[Section 9]{III}. For $n\in\Z$ let $D(n)$ be the cell of $n$. For $n\in\Z$ and an integer $r\ge0$ let $I(n,r)=[n-r-4l,n+r+4l]$. Then $r(n)$ is the smallest $r$ such that
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+\item $I(n,r)$ meets a wall that is \emph{not of weak type}, or
+\item the sum of $t_j$ over the walls in $I(n,r)$ is larger than $\delta^2$, or
+\item there is $m\in I(n,r)$ with $\abs{\chi_{D(m)}-\chi_{D(n)}}>\delta$.
+\end{enumerate}
+If there is no such $r$, then $r(n)=\infty$. In \cite{III} the dropped bonds are used in (i). For an integer $s$ let $\mathcal G_s$ be the set of the $n$ with $r(n)>s$ or $r(n+s)>s$. In the first case $[n,n+s]\subset I(n,s)$, and in the second one $[n,n+s]\subset I(n+s,s)$. So for $n\in\mathcal G_s$ all walls in this interval are of weak type, the sum of their $t_j$ is at most $\delta^2$, and all directions in it differ by at most $2\delta$. In this proof $s\in[s_0,2^{n_0}s_0)$. Since $F^{\rm c}$ is constant on every cell, all lines $c\in\cS$ give the same.
+
+\emph{Good pairs.} Let $n\in\mathcal G_s$, $D(n)=D_0$ and $D(n+s)=D_q$, so $q\ge3$. We replace $A_{D_0}$ by $a_1$ and $A_{D_q}$ by $a_q$. The square of the error is at most $2\norm{A_{D_0}-a_1}^2+2\norm{A_{D_q}-a_q}^2$. In the sum over $n$ with the factor $s^{-2}\abs\cS$ this gives at most $C(l/s)^2\cE'\le C\delta^2\cE'$, also after division by $\delta$. Let
+\[
+ \Psi_j^-=\chi_{j-1}a_j+\chi_{j-1}^\perp\bar N_j^-,\qquad\Psi_j^+=\chi_ja_j+\chi_j^\perp\bar N_j^+ .
+\]
+As in \cite[(9.5)]{III}
+\[
+ \ip{\chi_j^\perp}{\Psi_j^+-\Psi_j^-}=-\bar J_j+(1-c_j)\bar N_j^+,\qquad\ip{\chi_j}{\Psi_j^+-\Psi_j^-}=(1-c_j)a_j-\ip{\chi_j}{\chi_{j-1}^\perp}\bar N_j^- ,
+\]
+and $\Psi^-_{j+1}-\Psi^+_j=\chi_j(a_{j+1}-a_j)+\chi_j^\perp(\fA_{j+1}N_{D_j}-\fA_jN_{D_j})$. We sum these steps from $\Psi_1^-$ to $\Psi_q^+$. With
+\begin{gather*}
+ \Sigma_1=\sum_{j=1}^{q-1}\norm{a_{j+1}-a_j},\qquad\Sigma_2=\sum_{j=1}^q\norm{\bar J_j},\\
+ \Sigma_3=\sum_{j=1}^{q-1}\norm{\fA_{j+1}N_{D_j}-\fA_jN_{D_j}}+\sum_{j=1}^q\big(t_j\norm{a_j}+t_j^{1/2}\norm{\bar N_j^-}+t_j^{1/2}\norm{\bar N_j^+}\big)+\norm{\bar N_1^-}+\norm{\bar N_q^+}
+\end{gather*}
+the proof of \cite[(9.9), (9.10)]{III} gives, with $c'=\ip{\chi_q}{\chi_0}$,
+\[
+ \abs{\ip{\chi_q^\perp}{\chi_0}}\,\norm{a_1}\le\Sigma_2+C\delta\Sigma_1+C\Sigma_3,\qquad\norm{a_q-\bar c'a_1}\le(1+C\delta)\Sigma_1+C\delta\Sigma_2+C\Sigma_3 .
+\]
+By the Cauchy--Schwarz inequality $\Sigma_1^2\le(\sum\ell_j')\sum\norm{a_{j+1}-a_j}^2/\ell_j'$, where the sum of the $\ell'_j$ is at most $s+8l$, and every $j$ occurs for at most $s+8l$ values of $n$. So $s^{-2}\abs\cS\sum_n\Sigma_1^2$ is at most $(1+C\delta)$ times the first sum in $\cE^{\rm c}$, and in the same way $\Sigma_2$ gives the second one, without the factor $\alpha$. In $\Sigma_3$ the first sum is treated like $\Sigma_1$, and it gives a part of $\cN^{\rm c}$. By $t_j\norm{a_j}^2\le2\norm{\bar J_j}^2+4\norm{\bar N_j^-}^2+4\norm{\bar N_j^+}^2$ and since $\sum t_j\le\delta^2$, the square of the second sum is at most $C\delta^2\sum_j(\norm{\bar J_j}^2+\norm{\bar N^-_j}^2+\norm{\bar N^+_j}^2)$. Every $j$ occurs for at most $2s$ values of $n$, so with the factor $s^{-2}\abs\cS$ this gives at most $C\delta^2\frac ls(\cE^{\rm c}+\dots)$ and a part of $\cN^{\rm c}$. The last two terms occur for at most $2l$ values of $n$ each, and give at most $C\frac{l^2}{s^2}\sum(\norm{\bar N_j^-}^2+\norm{\bar N_j^+}^2)$. With \cite[(9.6), (9.7)]{III} the good pairs give the bound of the lemma.
+
+\emph{Bad pairs.} As in \cite[Proposition 9.3]{III} the others contribute at most $\frac C{n_0}\sum\hat r(n)^{-2}\abs\cS\norm{A_{D(n)}}^2$, where the sum runs over the $n$ with $r(n)<2^{n_0}s_0$, and $\hat r=\max(r,s_0)$. The proof of \cite[Lemma 9.2]{III} holds with the following changes. The function $\psi$ is $l^{-1}$ times the sum of $\norm{a_{j+1}-a_j}$, $\norm{\bar J_j}$, $\norm{A_{D_{j-1}}-a_j}$, $\norm{A_{D_j}-a_j}$ and $\norm{\fA_{j+1}N_{D_j}-\fA_jN_{D_j}}$ on the cells that belong to $j$. So $\abs\cS\sum\psi^2\le C(\cE^{\rm c}+\cE'+\cN^{\rm c})$. In case (i) we go from $D(n)$ to the first cell $D_e$ that has a wall which is not of weak type, or $A_{D(n)}=0$. By \cite[(9.13)]{III} the terms with $A_{D_e}$ give at most $\frac C{s_0}\abs\cS\norm{A_{D_e}}^2\le\frac C{s_0l}\abs{D_e}\norm{A_{D_e}}^2$ in total. In the cases (ii) and (iii) the means over $I_j$ are replaced by $a_j$, $\bar J_j$ and $\bar N_j^\pm$, and these terms give at most $C\delta^{-2}\frac l{s_0}(\cE^{\rm c}+\sum\norm{\bar N_j^\pm}^2)$.
+\end{proof}
+
+\subsection{Proof of Theorem \ref{h:thm:large}}
+\emph{From $F_\omega$ to $F^{\rm c}$.} By Lemma~\ref{h:lem:coarse}(a) and \eqref{h:eq:badwalls} the sum of $\norm{F_\omega-F^{\rm c}}^2$ over everything is in the mean at most $C_\kappa l^2(k+\mathsf e)$. Since $\bar{\mathcal Q}[F]\le8s_0^{-2}\norm F^2$ and $l/s_0\le R^{-\frac12c_1}$, the change from $F_\omega$ to $F^{\rm c}$ in $\bar{\mathcal Q}$ costs a factor $1+\delta$ and at most $\delta(k+\mathsf e)$.
+
+\emph{The terms in Lemma~\ref{h:lem:rows}.} We take the sum over all rows and labels, and the mean over the translations. By \cite[(6.4)]{III}, whose proof does not use an upper bound for $l$, we have $\sum_{\rm weak}w_0\norm{D^\omega g_\omega}^2\le C(k+\mathsf e)$ in the mean. So $w\le C\delta^3(k+\mathsf e)$ in Lemma~\ref{h:lem:coarse}, and $\cE'$ is at most $C(k+\mathsf e)$. By \eqref{h:eq:badwalls} $\frac1{s_0l}W$ is at most $C_\kappa\frac l{s_0}(k+\mathsf e)$, and this is small. By \eqref{h:eq:jensen} and \cite[Lemma 7.1(a)]{III} the sum of $\norm{\bar N_j^\pm}^2$ is at most $Cl^{-2}\cdot l^{-2}n$. So with Lemma~\ref{h:lem:coarse}(d)
+\[
+ \cN^{\rm c}\le C\Big(\frac1{s_0l^3}+\frac1{l^6}\Big)n+Cl^{-2}k ,
+\]
+and $\delta^{-2}\cN^{\rm c}\le\delta(k+\mathsf e)$ for large $R$, because $s_0l^3\ge R^{2+2c_1}$.
+
+\emph{The flipped spins.} By \eqref{h:eq:jensen} the second sum in $\cE^{\rm c}$ is at most $(1+C\delta)\alpha\,T$, where $T$ is the left side of \cite[Proposition 8.5]{III}. In the proof of that proposition only walls of weak type and their larger class with $2\kappa$ occur, and so only sets with at most $\kappa^2\abs D+1\le4\kappa^2\abs D$ flipped sites. An upper bound for $l$ is not used. So $T\le(1+C\delta)G+C\delta(k+\mathsf e)$. By Lemma~\ref{h:lem:coarse}(c) the first sum in $\cE^{\rm c}$ is at most $(1+C\delta)\sum_{{\rm free}^*}\norm{DMg_\omega}^2+C\delta(k+\mathsf e)$ with bonds in regular cells. Now we apply \cite[Proposition 5.3]{III} to $k_{\rm in}$. It is a statement for every cell and every number $\abs{B_D}$. So
+\[
+ k_{\rm in}\ge(1-\delta)\sum_{{\rm free}^*}\norm{DMg_\omega}^2+(1-\delta)\,\alpha_2\,G .
+\]
+Altogether the sum of $\bar{\mathcal Q}[F_\omega]$ is in the mean at most $(1+C\delta)\big(k_{\rm in}-\alpha_2G+\alpha G\big)+C\delta(k+\mathsf e)$, and $k_{\rm in}\le k-k_{\rm dense}-k_{\rm cr}$. This proves the theorem.\qed
+
+\section{Singlets next to a hole}\label{h:sec:singlets}
+In this section $\bs e$ is one of the vectors $\pm\bs e_a$, and $l$ is as in Section~\ref{h:sec:large}.
+\begin{proposition}\label{h:prop:singlets}
+For the fixed $c_1>0$, every small $\delta>0$ and $R\ge R_0(\delta,c_1)$
+\[
+ \sum_i\sum_{\hat X}\sum_x\frac1{l^2}\sum_{\abs{p-x}\le l/4}\norm{P_{x+\bs e,p}\,g(\hat X;x)}^2\le Cl^2\Big(\E_{\rm tr}\cX+\delta(k+\mathsf e)+\frac{n_\chi}{(s_1R)^2}\Big) .
+\]
+\end{proposition}
+By \cite[Lemma 2.1]{I} the left side is at most $Cl^2k$. The new point is that $k$ can be replaced by a part of the excess of $k$ over the one-body form.
+
+For given $x$ and $p$ with $\abs{p-x}\le\frac l4$ the probability that $x$, $x+\bs e$ and $p$ lie in the same cell is at least $c$. So it is enough to show that for every partition the sum
+\[
+ \cW=\sum_i\sum_{\hat X}\sum_D\ \sum_{x,\,x+\bs e\in D}\ \frac1{\abs D}\sum_{p\in D}\norm{P_{x+\bs e,p}\,g(\hat X;x)}^2
+\]
+is at most $C$ times the sum on the right side, without the mean. The crowded cells contribute at most $Cl^2(k_{\rm cr}+(s_1R)^{-2}n_\chi)$ by \eqref{h:eq:crowded}. From now on $D$ is a cell that is not crowded, and $\hat X$ and $i$ are fixed. The labels of the other cells are not needed, since they resolve the identity. We write $k_D$ for the part of $k$ from the bonds in $D$, for this $i$ and $\hat X$.
+
+\subsection{Loops inside of a cell}
+\begin{lemma}\label{h:lem:inside}
+Let $u(x)\in\cS_{D\setminus x}\otimes\cR$ for $x\in D$, and let $k_D(u)$ be the sum of $\norm{u(y)-U_{yx}u(x)}^2$ over the bonds in $D$. Then
+\[
+ \frac1{\abs D}\sum_{x,\,x+\bs e\in D}\sum_{p\in D}\norm{P_{x+\bs e,p}u(x)}^2\le Cl^2k_D(u),\qquad\frac1{\abs D^2}\sum_{x\in D}\sum_{p,q\in D}\norm{P_{pq}u(x)}^2\le Cl^2k_D(u) .
+\]
+\end{lemma}
+\begin{proof}
+We use the closed walk in the proof of \cite[Lemma 2.1]{I}. It can be chosen in $D$, if the steps near the boundary of $D$ are motions in blocks of $2\times3$ sites as in the proof of \cite[Lemma 8.1]{III}. The hole stays within the distance $C$ of the segments $[x,p]$ and $[p,q]$, with $q=x+\bs e$ in the first sum, and the walk has at most $Cl$ steps, each place being visited at most $C$ times. For a given bond at $z$ and given $x$ there are at most $Cl^2/(1+\abs{z-x})$ sites $p$ with $z$ near $[x,p]$. So the bond is used for at most $Cl^3$ pairs $(x,p)$ in the first sum, and in the same way for at most $Cl^5$ triples in the second one. With the Cauchy--Schwarz inequality for the at most $Cl$ steps the claim follows.
+\end{proof}
+
+\emph{Dense labels.} The projection onto the total spins $\frac12(\abs D-1)-\nu$ of $D\setminus x$ with $\nu>4\kappa^2\abs D$ commutes with the hops in $D$ and with $P_{x+\bs e,p}$. So by Lemma~\ref{h:lem:inside} for this component of $g$ the dense labels contribute at most $Cl^2k_{\rm dense}$ to $\cW$. We now consider only $\nu\le4\kappa^2\abs D$.
+
+\emph{An identity.} Let $A=D\setminus x$, $y\in A$ and $j=\frac12\abs A-\nu$. The calculation in the proof of \cite[Lemma 3.2(a)]{I} gives the exact formula
+\begin{equation}\label{h:eq:exact}
+ \frac1{j+1}\sum_{p\in A\setminus y}P_{yp}\,P_j=\sum_{\abs B=\nu,\,B\ni y}\int\kb{b_{\chi,B}}\dd\chi+\frac{\nu}{2(j+1)}\,P_j .
+\end{equation}
+We multiply with $(j+1)/\abs D\le1$. So with $g_B(x)=g_\omega(\hat X;x)$, and with sums over $B$ that contain the integral over $\chi_D$ here and below, the contribution of these labels to $\cW$ is at most the sum over $D$ of
+\begin{equation}\label{h:eq:WD}
+ \sum_{\abs B\le4\kappa^2\abs D}\Big[\sum_{s\in B,\ s-\bs e\in D\setminus B}\norm{g_B(s-\bs e)}^2+\frac{\abs B}{\abs D}\sum_{x\in D\setminus B}\norm{g_B(x)}^2\Big] .
+\end{equation}
+
+\subsection{Means over the position of the hole}
+Let $A_B$ be the mean of $g_B(x)$ over $x\in D\setminus B$, and $Y_D=\sum_{\abs B\le4\kappa^2\abs D}\abs B\,\norm{A_B}^2$. By \cite[Corollary 8.3]{III}, which holds with $4\kappa^2$ in place of $\kappa^2$,
+\begin{equation}\label{h:eq:cor}
+ \sum_B\sum_{x\in D\setminus B}\norm{g_B(x)-A_B}^2\le Cl^2k_D,\qquad\sum_B\ \sum_{s\in B,\ s-\bs e\in D\setminus B}\norm{g_B(s-\bs e)-A_B}^2\le C\kappa\,l^2k_D .
+\end{equation}
+In the first sum $\abs B\le4\kappa^2\abs D$ is a constant factor on every fiber, so \eqref{h:eq:WD} is at most $4Y_D+C\kappa\,l^2k_D$. It remains to estimate $Y_D$.
+
+For $B'\subset D$ with $\abs{B'}+1\le4\kappa^2\abs D$ and $s\in D\setminus B'$ let $a_{B'}(s)=A_{B'+s}$. Then
+\[
+ Y_D=\sum_{B'}\sum_{s\in D\setminus B'}\norm{a_{B'}(s)}^2,\qquad\sum_{s\in D\setminus B'}a_{B'}(s)=0 .
+\]
+The second formula follows from \cite[Lemma 8.4]{III}: up to the factor $(\abs D-\abs{B'}-1)^{-1}$ the sum is $\sum_{x\in D\setminus B'}\sum_{s\ne x}g_{B'+s}(x)$, and every inner sum is zero. So
+\begin{equation}\label{h:eq:Ypairs}
+ Y_D=\sum_{B'}\frac1{2\abs{D\setminus B'}}\sum_{s,s'\in D\setminus B'}\norm{a_{B'}(s)-a_{B'}(s')}^2 .
+\end{equation}
+\emph{This is where a flipped spin is compared with itself at another place.} If the state is nearly constant, there is no flipped spin. The differences are estimated by $G_D$ for most of the pairs, and by the kinetic energy with a small factor for the others.
+
+\subsection{Moving a flipped spin}
+We use the graph of \cite[Section 8.1]{III} with the vertices $(z,\tilde B)$, whose edges are the hops of the hole $z$ in $D$.
+\begin{lemma}\label{h:lem:move}
+Let $B'\subset D$ and let $x,s,s'$ be different sites of $D\setminus B'$. There is a path in the graph from $(x,B'+s)$ to $(x,B'+s')$ with at most $Cl$ edges. The hole stays within the distance $C$ of $[x,s']\cup[s',s]$, and at every vertex $(z,\tilde B)$ of the path every site of $B'$ has a distance of at most $C$ from $\tilde B\cup\{z\}$. For given $x,s,s'$ a given edge occurs in the paths of at most $C$ sets $B'$.
+\end{lemma}
+\begin{proof}
+A \emph{motion} in a block is defined as in the proof of \cite[Lemma 8.1]{III}. It has a prescribed permutation of the hole and of the two kinds of sites, flipped and not flipped, and when we say below where a spin goes, we mean this permutation. Let $u$ be the spin at $s'$ and $v$ the flipped spin at $s$. The hole goes along a shortest path near $[x,s']$ and stops at the first neighbor $w$ of $s'$. So $u$ is not moved. This shifts the spins on the path by one place. Let $\hat s$ be the place of $v$ after that, so $\abs{\hat s-s}\le1$. Let $q_0=\hat s,q_1,\dots,q_m=s'$ be a shortest path near $[\hat s,s']$. If $w=q_{m-1}$, one more motion brings the hole to another neighbor of $s'$. This auxiliary motion fixes the spins at $q_0$ and $q_m=s'$, is counted as part of the initial approach, and is undone together with that approach. If $m=1$, the second pass below is empty. So we may assume that the hole is at a neighbor $q_{m+1}$ of $q_m$ that is not on the path. Three consecutive sites of $q_0,\dots,q_{m+1}$ lie in a block.
+
+For $i=m,m-1,\dots,1$, with the hole at $q_{i+1}$ and $u$ at $q_i$, a motion brings $u$ to $q_{i-1}$, the hole to $q_i$ and the spin from $q_{i-1}$ to $q_{i+1}$. At the end $u$ is at $q_0$, the hole at $q_1$, $v$ at $q_2$, and the spins that were at $q_1,\dots,q_{m-1}$ are at $q_3,\dots,q_{m+1}$. For $i=2,\dots,m$, with the hole at $q_{i-1}$ and $v$ at $q_i$, a motion brings $v$ to $q_{i+1}$, the hole to $q_i$ and the spin from $q_{i+1}$ to $q_{i-1}$. Now $v$ is at $q_{m+1}$, the hole at $q_m$, and the other spins are back at their places. One more step of the hole brings $v$ to $q_m=s'$. So $u$ and $v$ are exchanged. Then the hole goes back the way it came: we undo the permutations of the first part one after the other, with a new motion for the present set of flipped sites where a motion in a block was used. All other spins return to their places, and $u$ is at $s$. So the flipped sites are $B'+s'$.
+
+There are at most $Cl$ motions, and each spin except for $u$ and $v$ is always at most $C$ places away from its place at the beginning. The last claim is shown as in \cite[Lemma 8.1]{III}: if the edge belongs to the motion number $i$, the set of the flipped sites before this motion is known up to $C$ possibilities, and it is the image of $B'+s$ under a permutation that depends only on $x,s,s'$ and $i$. A site $z$ lies in the blocks of at most $C$ motions.
+\end{proof}
+
+\begin{lemma}\label{h:lem:smallset}
+For every $B'$ let a set $\mathsf N(B')\subset D\setminus B'$ be given, and for every vertex $(z,\tilde B)$ a set $\mathsf N^*(z,\tilde B)\subset D$ with at most $\vartheta_1\abs D$ sites, $l^{-2}\le\vartheta_1\le1$, such that $\mathsf N(B')\subset\mathsf N^*(z,\tilde B)$ whenever $(z,\tilde B)$ lies on a path of Lemma~\ref{h:lem:move} for $B'$. Then
+\[
+ \sum_{B'}\frac1{\abs D}\sum_{s\in\mathsf N(B')}\sum_{s'\in D\setminus B'}\norm{a_{B'}(s)-a_{B'}(s')}^2\le C\,\vartheta_1^{1/2}\,l^2k_D .
+\]
+\end{lemma}
+\begin{proof}
+Let $m=\abs D-\abs{B'}-1$. The difference $a_{B'}(s)-a_{B'}(s')$ is $\frac1m$ times the sum over $x\in D\setminus B'$, $x\ne s,s'$, of $g_{B'+s}(x)-g_{B'+s'}(x)$, plus $\frac1m(g_{B'+s}(s')-g_{B'+s'}(s))$. The last part contributes at most $Cl^{-6}\sum_B\abs B\sum_x\norm{g_B(x)}^2$, and by \cite[Lemma 3.4]{I} and Lemma~\ref{h:lem:inside} this is at most $Cl^{-2}k_D$. For the first part we use the paths of Lemma~\ref{h:lem:move} and the Cauchy--Schwarz inequality, which gives a factor $Cl$. An edge at $(z,\tilde B)$ is used for $(x,s,s')$ only if $z$ is near $[s,s']$ or near $[x,s']$, and then for at most $C$ sets $B'$, for which $s\in\mathsf N^*=\mathsf N^*(z,\tilde B)$. The number of the triples of the first kind is at most
+\[
+ \abs D\sum_{s\in\mathsf N^*}\frac{C\abs D}{1+\abs{z-s}}\le C\abs D^2\,\abs{\mathsf N^*}^{1/2}\le C\abs D^2\vartheta_1^{1/2}l ,
+\]
+and of the second kind at most $\abs{\mathsf N^*}\cdot C\abs D\,l\le C\vartheta_1\abs D^2l$. With the factors $\abs D^{-1}$ and $m^{-2}\cdot m$ from the mean over $x$ we get $Cl\cdot\vartheta_1^{1/2}l\cdot k_D$.
+\end{proof}
+
+\subsection{Good places}
+Fix $B'$ with $\abs{B'}+1\le4\kappa^2\abs D$. As in Step 3 of the proof of \cite[Proposition 8.5]{III}, now for both directions $\bs e_a$, let $\cN_1$ be the set of the sites on a line in $D$ that belong to $B'$ or are not isolated from $B'$, and have a distance of more than $2b$ from the walls orthogonal to the line, and let $\cI$ be the set of the maximal dyadic intervals $I$ of the extended line with $\abs{I\cap\cN_1}>\frac14\abs I$. A line is good, if $\abs{\cN_1}\le\delta^4l(\log l)^{-4}$. Let $\mathsf N_0(B')$ be the set of the $s\in D\setminus B'$ that are not isolated from $B'$, or lie on a line which is not good, or lie in an interval of $\cI$ on one of their two lines. Let $\mathsf N(B')$ be the union of $\mathsf N_0(B')$ and of all lines with more than $\vartheta_1^{1/2}l$ sites in $\mathsf N_0(B')\cup B'$, where $\vartheta_1=C_b\delta^{-4}(\log l)^{-2}$.
+
+If $(z,\tilde B)$ lies on a path for $B'$, then all sites that are not isolated from $B'$ lie in the set of the sites with a distance of at most $2b+C$ from $\tilde B\cup\{z\}$ or from the complement of $D$. It has at most $C_b(\kappa^2l^2+l)$ sites. We define sets of lines and intervals as before, but with this larger set in place of $\cN_1$. They contain the old ones. The set that replaces $\mathsf N_0(B')$ has at most $\vartheta_1\abs D$ sites, since $\kappa=(\log l)^{-3}$ and since the intervals in $\cI$ cover at most $C$ times the number of the sites of $\cN_1$ on the line. The set that replaces $\mathsf N(B')$ has at most $C\vartheta_1^{1/2}\abs D$ sites. So Lemma~\ref{h:lem:smallset} can be used for $\mathsf N(B')$ with $C\vartheta_1^{1/2}$ in place of $\vartheta_1$. The pairs in \eqref{h:eq:Ypairs} for which $s$ or $s'$ lies in $\mathsf N(B')$ contribute at most $C\vartheta_1^{1/4}l^2k_D\le\delta\,l^2k_D$ for large $R$.
+
+Let $\mathsf T_0=(D\setminus B')\setminus\mathsf N_0(B')$ and $\mathsf T=(D\setminus B')\setminus\mathsf N(B')$. We call a pair $s,s'\in\mathsf T$ \emph{direct}, if the site $s''$ on the line through $s$ in the direction $\bs e_1$ and on the line through $s'$ in the direction $\bs e_2$ lies in $\mathsf T_0$. For given $s\in\mathsf T$ all $s'\in\mathsf T$ up to those on at most $\vartheta_1^{1/2}l$ lines are of this kind, and the same holds for given $s'$. So for every pair $s,s'\in\mathsf T$ there are at least $\frac12\abs{\mathsf T}$ sites $s^\circ\in\mathsf T$ such that $(s,s^\circ)$ and $(s^\circ,s')$ are direct. Therefore the sum in \eqref{h:eq:Ypairs} over all pairs in $\mathsf T$ is at most $C$ times the sum over the direct pairs. For a direct pair we write, with $m^a=m^a_{B'}$ from \cite[(5.6)]{III} for the function $g$,
+\begin{multline*}
+ a_{B'}(s)-a_{B'}(s')=\big(a_{B'}(s)-m^1(s)\big)+\big(m^1(s)-m^1(s'')\big)\\
+ +\big(m^1(s'')-m^2(s'')\big)+\big(m^2(s'')-m^2(s')\big)+\big(m^2(s')-a_{B'}(s')\big) .
+\end{multline*}
+\begin{itemize}[leftmargin=1.4em]
+\item The first and the last term: $s$ is isolated from $B'$, so $m^a(s)$ is the mean of $g_{B'+s}(s\pm\bs e_a)$, and by \eqref{h:eq:cor} these terms contribute at most $C\kappa l^2k_D$.
+\item The third term: the four neighbors of $s''$ are connected by paths of bounded length with free bonds for the set $B'+s''$. For given $s''$ there are at most $4l^2$ pairs. So we get at most $Ck_D$.
+\item The second and the fourth term: $s$ and $s''$ lie on one good line in the direction $\bs e_1$, outside of the intervals of $\cI$. We go along the line. The regular steps are differences $m^1(y+\bs e_1)-m^1(y)$ between isolated sites, which occur in $G_D$. The gaps are bridged as in Step 3 of the proof of \cite[Proposition 8.5]{III}. So for the line $c$
+\[
+ \norm{m^1(s)-m^1(s'')}^2\le4l\sum_{\rm regular}\norm{m^1(y+\bs e_1)-m^1(y)}^2+C\delta^4l\,\cE_c ,
+\]
+where the sum of $\cE_c$ over the lines and $B'$ is at most $Ck_D$. For given $s,s''$ there are at most $2l$ sites $s'$, and on the line at most $4l^2$ pairs $s,s''$. So we get at most $\frac C{\abs D}\cdot l\cdot l^2\cdot l\,(G_D+\delta^4k_D)=Cl^2(G_D+\delta^4k_D)$.
+\end{itemize}
+So $Y_D\le Cl^2(G_D+\delta k_D)$ for large $R$, where $G_D$ contains only the sets $B'$ with $\abs{B'}+1\le4\kappa^2\abs D$. The sum over $D$, $\hat X$ and $i$ proves Proposition~\ref{h:prop:singlets}.\qed
+
+\section{The energy near the surface}\label{h:sec:surface}
+\subsection{Labels without readings}\label{h:sec:blocks}
+Let $\frac13<\lambda<\frac12$ and $l=\lceil R^\lambda\rceil$. The partition $\cP$ into cells $D$, the set $I$, a union of cells, the set $E=\Lambda\setminus I$, the second surface $I'$, the distance $r(x)$ and the labels $\omega=(\chi_D,B_D)$ are defined as in \cite[Sections 8.1 and 8.3]{J}, now in two dimensions. \cite[Lemma 8.1]{J} holds with the same proof.
+
+There are no readings of the exchange, see Section~\ref{sec:noread}, and $\Omega_\omega$ is the set \eqref{eq:Omega}. So there is only one state $f$, which does not depend on the surface, and in all estimates $k_Y$ and $n_Y$ belong to it.
+
+\subsection{The direction}
+Let $\varsigma$ and $\cS$ be as in \cite[Section 9.1]{J}, now in two dimensions, let $\zeta=c_0/w$, $K=1/\zeta$ and
+\[
+ \varrho=\lceil(KR)^{1/2}\rceil,\qquad b'(x)=\max\big(\varrho,\min(\varsigma r(x),\varsigma\zeta R)\big) .
+\]
+Let $h$ be a function on $\R^2$ with $0\le h\le1$ and a bounded Lipschitz constant, $h(v)=1$ for $\abs v\le\frac12$ and $h(v)=0$ for $\abs v\ge1$. For $x\in E$ let
+\[
+ N_\omega(x)=\sum_{z\in E}q_x(z)\,n_\omega(z),\qquad q_x(z)=\frac{h((z-x)/b'(x))}{\sum_{z'\in E}h((z'-x)/b'(x))} .
+\]
+Since $E$ is a union of boxes with sides of at least $\frac14s_1R$, the denominator is at least $cb'(x)^2$. So $q_x\le Cb'(x)^{-2}$, and $\abs{q_x(z)-q_y(z)}\le Cb'(x)^{-3}$ for neighbors $x,y\in E$. This replaces $\cS n_\omega$ in \cite[Section 10]{J}. The operators $M_\omega$, $T_\omega$ and the function $G_\omega=M_\omega\cS F_\omega=\bar\xi_\omega\otimes T_\omega f_\omega$ are defined as there with the new $N_\omega$, but $\xi_\omega(x)$ is a vector with the direction $N_\omega(x)/\abs{N_\omega(x)}$ also next to the surface. For $r(x)<\varsigma^{-1}$ we have $\cS=1$ at $x$, and
+\begin{equation}\label{h:eq:Tsurface}
+ (T_\omega g)(x)=\vartheta(\abs{N_\omega(x)})\,\ip{\chi_D}{\xi_\omega(x)}\,g(x)\qquad(x\in D).
+\end{equation}
+So $T_\omega$ is still a contraction on $\ell^2(E)$, but it is not the identity next to the surface. For $r\ge2\zeta R$ the function $N_\omega$ is the convolution of $n_\omega$ with a fixed kernel, whose size is $\varsigma\zeta R$.
+
+\begin{lemma}\label{h:lem:texture2}
+Let $Y$ be a set of sites and $Y^*=Y^{(\zeta R)}$. The sum over $i$, $\hat X$ and the bonds $\langle x,y\rangle\subset E$ with $x\in Y$ and $r(x)\le4\zeta R$, and the integral over $\omega$, of
+\[
+ \abs{N_\omega(x)-N_\omega(y)}^2\big(\cS\norm{F_\omega}^2\big)(x)
+\]
+is in the mean over $\tau$ and $\cP$ at most $\frac C{s_1}(\zeta+\epsilon_R)(k_{Y^*}+R^{-2}n_{Y^*})$.
+\end{lemma}
+\begin{proof}
+Since $\sum_z(q_x-q_y)(z)=0$, $\abs{N(x)-N(y)}^2$ is at most $Cb'^{-2}$ times the mean of $\abs{n(z)-n(z')}^2$ over the points $z,z'\in E$ with a distance of at most $2b'$ from $x$, $b'=b'(x)$. The hole is at $x'$ with $\abs{x'-x}\le b(x)\le b'$. As in the proof of \cite[Lemma 10.2]{J} the integral over the labels of $\abs{n(z)-n(z')}^2\norm{f_\omega(\hat X;x')}^2$ is at most the expectation of $Cl^{-2}+Cl^{-4}\sum_{p,p'\in D\cup D'}P_{pp'}$ and of the event that one of the cells $D\ni z$, $D'\ni z'$ is crowded with at least $\frac12l^2$ holes. By the loops of length $Cb'$ the second term gives $b'^{-2}\cdot Cb'^2k$, and the third one is estimated by counting as there. The points with $r\le\varrho/\varsigma$ occur with a probability of at most $C\varrho/(s_1R)$, and those with $r$ of the order $2^m$ with at most $C2^m/(s_1R)$. So the factor of $k$ is at most $\frac C{s_1}(\zeta+\frac\varrho R)$, and the factor of $R^{-2}n$ is at most
+\[
+ \frac{CR}{s_1l^2}\Big(\frac1\varrho+\sum_{2^m\ge\varrho}2^{-m}+\frac1{\varsigma^2\zeta R}\Big)\le\epsilon_R\frac1{s_1} ,
+\]
+because $R\,l^{-2}\varrho^{-1}\le R^{\frac12-2\lambda}$.
+\end{proof}
+
+\subsection{Differences over long distances}
+\begin{lemma}\label{h:lem:long}
+There is a constant $C_3$ such that the following holds for every integer $s$ with $C_3l\le s\le L/C_3$, for every partition $\cP$ and every state $f$. Let $\mathsf Y$ be a set of sites with a distance of at least $C_3s$ from $I$, and $\mathsf Y^+=\mathsf Y^{(C_3s/2)}$. Then
+\[
+ \sum_i\sum_{\hat X}\int\sum_{x\in\mathsf Y}s^{-2}\norm{F_\omega(\hat X;x+s\bs e_a)-F_\omega(\hat X;x)}^2\dd\omega\le C\Big(k_{\mathsf Y^+}+T_{\mathsf Y^+}+w_{\mathsf Y^+}+\frac{W_{\mathsf Y^+}}{sl}+\frac{n_{\mathsf Y^+}}{sl^3}+\mathsf r_{\mathsf Y^+}\Big) .
+\]
+Here all quantities belong to $f$ and to the small cells, and they contain the sums over $i$ and $\hat X$ and the integral over $\omega$: $W$ is the weight of the holes in cells that are not regular or have a wall which is not of weak type, $T=\sum\ell_j^{-2}\sum_{x\in I_j}\norm{J_{D_{j-1}D_j}(x)}^2$ with the sum over the walls of weak type is the left side of \cite[Proposition 8.5]{III}, $w$ is as in Lemma~\ref{h:lem:coarse}, and $\mathsf r$ is the sum of $l^{-1}\norm{D^\omega N_D}^2$ over the weak bonds and the two cells $D$ at the bond. The index says that only the holes, cells and bonds in $\mathsf Y^+$ occur.
+\end{lemma}
+This is a version of Lemma~\ref{h:lem:rows} for one distance. There is no mean over $s$, and $n_0$, $s_0$ and the conditions \eqref{h:eq:s0} do not occur.
+\begin{proof}
+We fix $\delta$ in Section~\ref{h:sec:large} as a small universal number, and $C_3\ge\delta^{-4}$. So the constants $C$ may depend on $\delta$. For points in $E$ the integral over the labels of the cells in $E$ is the same as the integral over the labels of all cells, because the labels in $I$ resolve the identity. All cells that occur below have a distance of at most $C(s+l)\le\frac12C_3s$ from a point of $\mathsf Y$. So they lie in $E$ and in $\mathsf Y^+$.
+
+\emph{Step 1, means over cells.} Let $F^{\rm c}=\bar\chi_DA_D$ on the regular cells and $F^{\rm c}=0$ on the others, as before Lemma~\ref{h:lem:rows}. The first bound of Lemma~\ref{h:lem:coarse}(a) is a sum of estimates for single cells, and the second one holds cell by cell as well if Lemma~\ref{h:lem:inside} is used in place of \cite[Lemma 2.1]{I}. So the sum of $\norm{F_\omega-F^{\rm c}}^2$ is at most $Cl^2k+W$, and since $s\ge l$, the change from $F_\omega$ to $F^{\rm c}$ costs at most $C(k+\frac W{sl})$.
+
+\emph{Step 2, neighbors in a row.} Lemma~\ref{h:lem:coarse}(b), (c) are sums of estimates for two or three neighboring cells. So with $a_j$, $\bar J_j$, $\bar N_j^\pm$ and $\cE'$ from Lemma~\ref{h:lem:rows}, summed over the rows,
+\[
+ \sum_j\frac{\abs\cS}{\ell_j'}\norm{a_{j+1}-a_j}^2+\cE'\le C(k+w),\qquad\sum_j\frac{\abs\cS}{\ell_j}\norm{\bar J_j}^2\le CT,
+\]
+where the second bound is \eqref{h:eq:jensen}. The proof of Lemma~\ref{h:lem:coarse}(d), before the mean over the translations is taken, and \eqref{h:eq:jensen} with \cite[Lemma 7.1(a)]{III} give
+\[
+ \sum_j\norm{\fA_{j+1}N_{D_j}-\fA_jN_{D_j}}^2\le C(l^{-2}k+\mathsf r),\qquad\sum_j\big(\norm{\bar N_j^-}^2+\norm{\bar N_j^+}^2\big)\le Cl^{-4}n .
+\]
+
+\emph{Step 3, good pairs.} Let $r(n)$ and $\mathcal G_s$ be defined as in the proof of Lemma~\ref{h:lem:rows}, for our number $s$. The estimates of the good pairs there are estimates for every single $n\in\mathcal G_s$, and they hold for this $s$. In the sum over $n$ with the factor $s^{-2}\abs\cS$ the replacement of $A_{D(n)}$ and $A_{D(n+s)}$ by $a_1$ and $a_q$ costs at most $C\cE'$, the terms with $\Sigma_1$ and $\Sigma_2$ give at most $C(k+w)$ and $CT$, the first sum in $\Sigma_3$ gives $C(l^{-2}k+\mathsf r)$, the second one $C\frac ls(T+l^{-4}n)$, and the last two terms of $\Sigma_3$ give $C\frac{l^2}{s^2}l^{-4}n$. Since $\frac ls\,l^{-4}=\frac1{sl^3}$, all this is contained in the claim.
+
+\emph{Step 4, bad pairs.} For the other $n$ we have $r(n)\le s$ and $r(n+s)\le s$, and we use $\norm{F^{\rm c}(n+s)-F^{\rm c}(n)}^2\le2\norm{A_{D(n)}}^2+2\norm{A_{D(n+s)}}^2$. So the claim follows from
+\begin{equation}\label{h:eq:badpairs}
+ \frac{\abs\cS}{s^2}\sum_{n:\,r(n)\le s}\norm{A_{D(n)}}^2\le C\Big(k+w+T+\mathsf r+\frac W{sl}+\frac n{sl^3}\Big) ,
+\end{equation}
+where the sum over the rows is taken on the left side. In \eqref{h:eq:badpairs}, the starting points $n$ are restricted to the endpoints under consideration. Before applying the maximal-function inequality, we extend the required coefficient function by zero outside their $Cs$-neighborhood. All intervals used below lie in this neighborhood, which is contained in $\mathsf Y^+$. We go through the proof of \cite[Lemma 9.2]{III} for one $s$. Let $\psi$ be the function in the last part of the proof of Lemma~\ref{h:lem:rows}, and $\mathbf M$ the maximal function of Hardy and Littlewood. By Step 2, $\abs\cS\sum_n\mathbf M\psi(n)^2\le C\abs\cS\sum_n\psi(n)^2\le C(k+w+T+\mathsf r)$. If all walls between $n$ and $m$ are of weak type and $\abs{n-m}\le s+8l$, then $\norm{A_{D(n)}}\le\norm{A_{D(m)}}+Cs\,\mathbf M\psi(n)$. The terms with $s^2\mathbf M\psi(n)^2$ are contained in the claim. Let $r=r(n)\le s$.
+
+(i) A wall that is not of weak type meets $I(n,r)$. We go from $D(n)$ to the first cell $D_e$ that has such a wall, or $A_{D(n)}=0$. Then $\norm{A_{D(n)}}\le\norm{A_{D_e}}+Cs\,\mathbf M\psi(n)$. Each cell $D_e$ occurs for at most $Cs$ values of $n$. So the terms with $A_{D_e}$ give at most $\frac Cs\abs\cS\sum_e\norm{A_{D_e}}^2\le\frac C{sl}W$.
+
+(ii) There is no such wall, and the sum of the $t_j$ over the walls in $I(n,r)$ is larger than $\delta^2$. We multiply $\norm{A_{D(n)}}^2\le2\norm{a_j}^2+Cs^2\mathbf M\psi(n)^2$ with $t_j$ and sum over $j$. For large $R$, this case cannot occur at $r=0$, since $I(n,0)$ meets only a bounded number of walls and each $t_j\le\kappa^2$. Minimality therefore gives $\sum t_j\le\delta^2+2\kappa^2\le2\delta^2$. So by $t_j\norm{a_j}^2\le2\norm{\bar J_j}^2+4\norm{\bar N_j^-}^2+4\norm{\bar N_j^+}^2$
+\[
+ \delta^2\norm{A_{D(n)}}^2\le C\sum_j\big(\norm{\bar J_j}^2+\norm{\bar N_j^-}^2+\norm{\bar N_j^+}^2\big)+Cs^2\mathbf M\psi(n)^2 .
+\]
+Each $j$ occurs for at most $Cs$ values of $n$. So by Step 2 the first sum gives at most $C\frac ls(T+l^{-4}n)$.
+
+(iii) Neither (i) nor (ii) holds, and there is $m\in I(n,r)$ with $\abs{\chi_{D(m)}-\chi_{D(n)}}>\delta$. Let $D(n)=D_0$ and $D(m)=D_q$, for example with $q>0$. We sum the steps of $\Psi_j^\pm$ from $\Psi_1^-$ to $\Psi_q^+$, as for the good pairs. The left side of the sum contains $(\chi_q-\chi_0)a_q$, and the terms with $t_j\norm{a_j}$ are absorbed, because $\sum t_j\le\delta^2$. So the bound in (ii) holds without the terms $\bar J_j$, which are now contained in $\psi$, and with $\bar N_1^-$ and $\bar N_q^+$ at the ends. This gives again at most $C\frac ls\,l^{-4}n$, besides $\mathbf M\psi$.
+
+Since $\frac ls\,l^{-4}=\frac1{sl^3}$ and $\frac ls\le1$, this proves \eqref{h:eq:badpairs}.
+\end{proof}
+
+\begin{lemma}\label{h:lem:gradS}
+With $Y$ and $Y^*$ as in Lemma~\ref{h:lem:texture2}, the sum over $i$, $\hat X$ and the bonds $\langle x,y\rangle\subset E$ with $x\in Y$, $r(x)\le4\zeta R$, and the integral over $\omega$, of $\norm{\cS F_\omega(x)-\cS F_\omega(y)}^2$ is in the mean at most $\frac C{s_1}(\zeta+\epsilon_R)(k_{Y^*}+R^{-2}n_{Y^*})$.
+\end{lemma}
+\begin{proof}
+\emph{(a) $r(x)\le C_4l$}, where $C_4$ is a large constant depending on $\varsigma$ and $C_3$. Here we use the paths that stop. The proof of \cite[Lemma 9.2]{J} holds in two dimensions with the same powers of $b$: two neighboring cubes of side $b$ have at most $b$ bonds in common, so the left side is at most $C$ times the mean of $\sum\norm{F_W-F_{W'}}^2$, and a given site or bond lies on the path for a part $Cb^{-1}$ of the pairs. Lemmas 8.3 and 8.4 of \cite{J} hold with $l^{-2}$ in place of $l^{-3}$. So as in the proof of \cite[Proposition 11.1]{J} the free bonds contribute at most $\frac C{s_1R}\,l\,k$, the marked sites at most $\frac{C\log R}{s_1R}\,l^2k$, and the wall bonds at most
+\[
+ \frac{C\log R}{s_1R\,l}\big(k+l^{-2}n+l^2k\big) .
+\]
+All factors of $k$ are at most $\epsilon_R/s_1$, and the factor of $R^{-2}n$ is $\frac{CR\log R}{s_1l^3}=\epsilon_R/s_1$, because $\lambda>\frac13$.
+
+\emph{(b) $r(x)\ge C_4l$.} Let $\mathsf Y_m$ be the set of the $x\in E\cap Y$ with $2^m\le r(x)<2^{m+1}$. There $b=b(x)$ is of the order $\varsigma2^m$. As in \cite[Lemma 9.2]{J} the points $x,y$ lie in different cubes of $\cW_u$ with a probability of at most $C/b$. So $\norm{\cS F(x)-\cS F(y)}^2$ is at most $Cb^{-2}$ times the mean of $\norm{F(z)-F(z')}^2$ over $z,z'$ with a distance of at most $Cb$ from $x$. We write $F(z)-F(z')$ as a sum of four differences in the directions $\bs e_1,\bs e_1,\bs e_2,\bs e_2$ with distances between $C'b$ and $4C'b$: we go by $s$ too far and then back, in each direction. We take the mean over $s$. So by Lemma~\ref{h:lem:long} the sum over $x\in\mathsf Y_m$ is at most $C$ times the right side there, with $s$ of the order $\varsigma2^m$ and with a set of points with $r$ of the order $2^m$. If the constant $\varsigma$ is small and $C_4$ is large, then the distance condition and $s\ge C_3l$ hold. (Constants $C$ may depend on $\varsigma$, which is a universal number.)
+
+\emph{Bounds for every partition.} We write the right side of Lemma~\ref{h:lem:long} as a sum of nonnegative terms that depend on the partition only through walls. Let $\pi_{xy}=1$ if $\langle x,y\rangle$ is a wall bond of $\cP$, let $\pi_y=1$ if the site $y$ has a distance of at most $4b_0+1$ from a wall, and let these numbers be zero otherwise. (Here $b_0$ is the number $b$ of \cite[Section 6.1]{III}, and not $b=b(x)$.) Below, $y$ in the first line and $p,q$ run over the sites with a distance of at most $8l$ from $x$. $h_{8l}(x)$ is one if another hole has a distance of at most $8l$ from $x$, and zero otherwise. For $z=x$ let $s_z=y$, and for $z=y$ let $s_z=x$, the place of the spin that moves in the hop. Then for every $\cP$
+\begin{equation}\label{h:eq:before}
+\begin{aligned}
+ W&\le C_\kappa\sum_{i,\hat X,x}\Big\langle f(\hat X;x),\Big[h_{8l}(x)+\frac1{l^4}\Big(1+\sum_{p,q}P_{pq}\Big)+\frac1{l^3}\sum_{y,p}\pi_yP_{yp}\Big]f(\hat X;x)\Big\rangle,\\
+ w+\mathsf r&\le\frac Cl\sum_{i,\hat X}\sum_{\langle x,y\rangle}\pi_{xy}\Big[\norm{f(\hat X;y)-U_{yx}f(\hat X;x)}^2\\
+ &\qquad\quad+\sum_{z\in\{x,y\}}\Big\langle f(\hat X;z),\frac1{l^4}\Big(1+l^2\sum_pP_{s_zp}+\sum_{p,q}P_{pq}\Big)f(\hat X;z)\Big\rangle\Big],\\
+ T&\le C\big(k+w+l^{-6}n\big).
+\end{aligned}
+\end{equation}
+The first bound contains the four reasons for a bad wall in the proof of \eqref{h:eq:badwalls}. For $w$ it is the estimate of the error $r_\omega$ of a single wall bond in the proof of \cite[Proposition 4.2]{I}, and for $\mathsf r$ it is \cite[Lemma 7.1(c)]{III}. For $T$ we go through the proof of \cite[Proposition 8.5]{III} with a universal $\delta$. The main term there is at most $CG\le Ck$ by \cite[Proposition 5.3]{III}. The errors called $\varrho_0$, \dots, $\varrho_5$ in \cite{III} are not related to the side $\varrho$ of the window. The errors $\varrho_0$, $\varrho_1$, $\varrho_3$, $\varrho_5$, the first two terms of $\varrho_2$ and the part of $\varrho_4$ inside of the cells are estimated for every partition by $Ck$, with paths and loops of the hole, and the third term of $\varrho_2$ is $Cl^{-6}n$. The hop across the wall in $\varrho_4$ gives $Cl^{-1}\sum_{\rm weak}\norm{D^\omega f_\omega}^2$. This is $w$, if the walls of weak type are defined with $2\kappa$ in place of $\kappa$, and we take this larger class in $w$. A mean over the partitions is not used for $T$. Only holes, sites and bonds with a distance of at most $C(s+l)$ from $\mathsf Y_m$ occur.
+
+\emph{The mean over the surface and the partition.} All sites in \eqref{h:eq:before} that occur for $\mathsf Y_m$ have a distance of at most $\frac14\cdot2^m$ from $\mathsf Y_m$, so there $2^{m-1}\le r\le2^{m+2}$. By \cite[Lemma 8.1(c)]{J}, for given sites and bonds,
+\[
+ \Prob\big(r(x)\in[2^{m-1},2^{m+2}]\big)\le\frac{C2^m}{s_1R},\qquad\Prob\big(r(x)\in[2^{m-1},2^{m+2}],\ \pi_{xy}=1\big)\le\frac{C2^m}{s_1R\,l} ,
+\]
+and the same as the second bound holds for $\pi_y=1$ and $r(y)$, with a constant that depends on $b_0$. \emph{Here $r$ is taken at the wall bond itself.} We multiply each term in \eqref{h:eq:before} with these numbers, and then use \cite[Lemmas 2.1 and 2.2]{I}: for every fixed choice of the differences $y-x$, $p-x$, $q-x$ the sum over $x$ of a term with one $P$ is at most $Cl^2k$, and so is the sum with $h_{8l}$. There are at most $Cl^4$ pairs $p,q$ or $y,p$, and at most $Cl^2$ sites $p$. So in the mean over $\tau$ and $\cP$
+\[
+ \E W\le\frac{C2^m}{s_1R}\,C_\kappa\big(l^2k+l^{-4}n\big),\qquad\E(w+\mathsf r+T)\le\frac{C2^m}{s_1R}\big(k+l^{-6}n\big),
+\]
+where $k$, $n$ on the right side do not depend on $\tau$ and $\cP$. With Lemma~\ref{h:lem:long} and $s$ of the order $2^m$ the mean of the sum over $\mathsf Y_m$ is at most
+\[
+ \frac{C2^m}{s_1R}\Big(1+\frac{C_\kappa l}{2^m}\Big)\big(k+l^{-6}n\big)+\frac C{s_1R}\,l^{-3}n ,
+\]
+where $k$ and $n$ belong to the points of $Y^*$. We sum over $2^m\le4\zeta R$. The factor of $k$ is at most $\frac C{s_1}\big(\zeta+C_\kappa\frac{l\log R}R\big)$, and the factor of $R^{-2}n$ at most $\frac C{s_1}\big(R^2l^{-6}+C_\kappa Rl^{-5}\log R+Rl^{-3}\log R\big)$. Since $\frac13<\lambda<\frac12$, all terms except for $\zeta$ go to zero.
+\end{proof}
+\emph{So in the volume the cells of \cite{III} are small enough and large enough at the same time.} In the estimate with paths in \cite{J} the uncertainties of the directions were added up, and this gave $R^2l^{-4}$.
+
+\subsection{The hop through the surface}
+For a bond with $x\in I$, $y=x+\bs e\in E$, let $D$ be the cell of $y$, and let
+\[
+ \Sigma'(x)=\frac1{l^2}\sum_{0<\abs{p-y}\le4l}P_{yp}+\frac1{\varrho^2}\sum_{0<\abs{p-y}\le4\varrho}P_{yp}+h_{4l}(x)+\frac{l^2}{\varrho^2}\,\mathsf m(x) ,
+\]
+where $h_{4l}(x)$ is one if another hole has a distance of at most $4l$ from $x$, and zero otherwise, and $\mathsf m(x)$ is the number of the cells $D''$ with a distance of at most $2\varrho$ from $x$ that contain at least $\frac12\abs{D''}$ holes.
+\begin{lemma}\label{h:lem:hop}
+If $x,y\notin\hat X$, then
+\[
+ \begin{aligned}
+ \int\norm{T_\omega f_\omega(\hat X;y)-\xi_\omega(y)\otimes f_\omega(\hat X;x)}^2\dd\omega\le{}&C\norm{f(\hat X;y)-U_{yx}f(\hat X;x)}^2\\
+ &+C\Big\langle f(\hat X;x),\Big(\frac1{l^4}+\frac1{\varrho^2}+\Sigma'(x)\Big)f(\hat X;x)\Big\rangle .
+ \end{aligned}
+\]
+Here $\xi_\omega(y)$ is the state of a spin at the site $x$.
+\end{lemma}
+\begin{proof}
+Let $\Psi=f(\hat X;x)$, and let $s$ be the spin that is at $y$ in $\Psi$. We may assume that no other hole has a distance of at most $4l$ from $x$. Let $\beta_\omega$ be the product of the vectors $b_{\chi,B}$ that belongs to $(\hat X;y)$, and $\Phi=\ip{\beta_\omega}{U_{yx}\Psi}$, which is a vector in $\C^2_s$ tensor the other spaces. Then $f_\omega(\hat X;y)=\Phi+\ip{\beta_\omega}{f(\hat X;y)-U_{yx}\Psi}$, and the integral of the square of the last term is the first term on the right side. For the labels with $y\in B_D$ we have $f_\omega(\hat X;y)=0$, and the weight of $f_\omega(\hat X;x)$ is at most $Cl^{-2}\sum_pP_{yp}$ by \cite[Lemma 3.2(a)]{I}. The labels with $\abs{B_D}>\frac18\abs D$ have at most the weight of $Cl^{-4}\sum_{p,q\in D}P_{pq}$, and with $P_{pq}\le2(P_{sp}+P_{sq})$ this is at most $Cl^{-2}\sum_pP_{yp}$. For the other labels the proof of \cite[Lemma 8.5]{J} shows in two dimensions
+\[
+ f_\omega(\hat X;x)=\ip{\chi_D}\Phi+\rho_\omega,\qquad\int\norm{\rho_\omega}^2\dd\omega\le C\Big\langle\Psi,\Big(l^{-4}+l^{-4}\sum_pP_{sp}\Big)\Psi\Big\rangle .
+\]
+There the component of $\Phi$ along $\chi_D^\perp$ was also estimated, and this gave the uncertainty $l^{-2}$. This is not needed now. With $\xi=\xi_\omega(y)$ and \eqref{h:eq:Tsurface} it remains to estimate
+\[
+ \Delta=\vartheta(\abs N)\,\ip{\chi_D}\xi\,\Phi-\xi\otimes\ip{\chi_D}\Phi .
+\]
+We insert $\Phi=\xi\ip\xi\Phi+\xi^\perp\ip{\xi^\perp}\Phi$ and $\ip{\chi_D}\Phi=\ip{\chi_D}\xi\ip\xi\Phi+\ip{\chi_D}{\xi^\perp}\ip{\xi^\perp}\Phi$. The terms with $\ip{\chi_D}\xi\,\xi\ip\xi\Phi$ cancel up to the factor $\vartheta-1$. So
+\begin{equation}\label{h:eq:Delta}
+ \norm\Delta^2\le C\norm{\ip{\xi^\perp}\Phi}^2+C\,\one(\abs N<\tfrac34)\norm\Phi^2 .
+\end{equation}
+\emph{The direction of the single cell $D$ does not occur any more.}
+
+\emph{The first term.} Let $N=N_\omega(y)=\sum_{D'}w_{D'}n_{D'}$ with the sum over the cells $D'\subset E$, where $w_{D'}=\sum_{z\in D'}q_y(z)\le Cl^2\varrho^{-2}$ and $\sum w_{D'}=1$. For $\abs N\ge\frac34$ we have
+\[
+ \norm{\ip{\xi^\perp}\Phi}^2=\Big\langle\Phi,\tfrac12\Big(1-\frac{N\cdot\bs\sigma_s}{\abs N}\Big)\Phi\Big\rangle\le\ip\Phi{(\abs N-N\cdot\bs\sigma_s)\Phi}\le\Big\langle\Phi,\Big(\frac{1+\abs N^2}2-N\cdot\bs\sigma_s\Big)\Phi\Big\rangle .
+\]
+The operator on the right side is at least $\frac12(1-\abs N)^2\ge0$ for all labels. So we may integrate it over all $\omega$. Let $\Sb_{D'}$ be the total spin of $D'\setminus(\hat X\cup\{y\})$, with the value $j_{D'}$, and $e_{D'}=1/(j_{D'}+1)$. Since the integral of $(2j+1)\bs n_\chi P_jW_\nu(\chi)$ is $\Sb P_j/(j+1)$, the integral is the expectation in $U_{yx}\Psi$ of
+\[
+ \frac12\Big(1+\sum_{D'}w_{D'}^2+\sum_{D'\ne D''}w_{D'}w_{D''}e_{D'}e_{D''}\Sb_{D'}\cdot\Sb_{D''}\Big)-\sum_{D'}w_{D'}e_{D'}\,\Sb_{D'}\cdot\bs\sigma_s .
+\]
+The operators $j_{D'}$ commute with each other and with all terms of this sum. So we may take fixed values $j_{D'}$. Let $\mathsf G$ be the set of the cells $D'$ that have more than $\frac14\abs{D'}$ spins and $\abs{B_{D'}}\le\frac1{16}\abs{D'}$. For these $j_{D'}\ge cl^2$ and $e_{D'}\le Cl^{-2}$. Let $\mathsf w=\sum_{D'\notin\mathsf G}w_{D'}$. We have $\Sb_{D'}\cdot\Sb_{D''}\le j_{D'}j_{D''}$ and $j_{D'}e_{D'}=1-e_{D'}$, so the first bracket is at most
+\[
+ \frac12\Big(1+\sum_{D'}w_{D'}^2+\Big(1-\sum_{D'}w_{D'}e_{D'}\Big)^2-\sum_{D'}w_{D'}^2(1-e_{D'})^2\Big) .
+\]
+If $D'\in\mathsf G$ has $n'$ spins, then $\Sb_{D'}\cdot\bs\sigma_s=\frac{n'}2-2\sum_{p\in D'}P_{sp}\ge j_{D'}-2\sum_{p\in D'}P_{sp}$. For the other cells we use $e_{D'}\Sb_{D'}\cdot\bs\sigma_s\ge-1\ge(1-e_{D'})-2$. So the operator is at most
+\[
+ \frac12\Big(\sum_{D'}w_{D'}e_{D'}\Big)^2+\sum_{D'}w_{D'}^2e_{D'}+2\sum_{D'\in\mathsf G}w_{D'}e_{D'}\sum_{p\in D'}P_{sp}+2\mathsf w .
+\]
+\emph{The terms of first order in $e_{D'}$ cancel, and what remains is the uncertainty of the mean over the window.} Since $e_{D'}\le1$ and $\mathsf w\le1$, the first two terms are at most twice the same terms for the sums over $\mathsf G$ only, plus $2\mathsf w$. So the operator is at most
+\[
+ C\Big(l^{-4}+\varrho^{-2}+\varrho^{-2}\sum_{p}P_{sp}+\mathsf w\Big) .
+\]
+The cells with at most $\frac14\abs{D'}$ spins contribute to $\mathsf w$ at most $C\frac{l^2}{\varrho^2}\mathsf m(x)$. The labels with $\abs{B_{D'}}>\frac1{16}\abs{D'}$ have again at most the weight $Cl^{-4}\sum_{p,q\in D'}P_{pq}\le Cl^{-2}\sum_{p\in D'}P_{sp}$, and with $w_{D'}\le Cl^2\varrho^{-2}$ this is contained in $\Sigma'(x)$.
+
+\emph{The second term.} We have $1-\abs N^2=2\sum w_{D'}w_{D''}t(\chi_{D'},\chi_{D''})$. If $\abs N<\frac34$, then $1\le C\sum w_{D'}w_{D''}t(\chi_{D'},\chi_{D''})^2$. By \cite[Lemmas 3.3 and 3.4]{I}, with $t^2\le t$ on the states with $m\ge1$, the integral of $t^2$ for two cells in $\mathsf G$ is at most $Cl^{-4}+Cl^{-4}\sum_{p,q\in D'\cup D''}P_{pq}$, and $P_{pq}\le2(P_{sp}+P_{sq})$. The other cells are treated as before.
+\end{proof}
+
+\subsection{The result}\label{h:sec:result}
+Let $\cQ$ be the grid of cubes $Q$ of the side $s_1$ as in \cite{J}, $Q^+$ the union of $Q$ and its neighbors, and $5Q$ the cube with the same center and the side $5s_1$. For every $Q$ let $\hat\chi_Q$ be a function with values in $[0,1]$ that is $1$ on $Q^+$ and $0$ at all points with a distance of at most $\frac14s_1$ from the complement of $5Q$, with a Lipschitz constant of at most $2/(s_1R)$, and such that $(1-\hat\chi_Q^2)^{1/2}$ has a Lipschitz constant of at most $C/(s_1R)$ (for instance $\hat\chi_Q=\cos\theta_Q$ for a suitable angle profile $\theta_Q$ on the annulus of width $\frac34s_1$). For a state $f$ let
+\begin{equation}\label{h:eq:DQ}
+ \cD_Q=R^2\,\E_{\rm tr}\Big[k[\hat\chi_Qf]-\sum_i\sum_{\hat X}\int\bar{\mathcal Q}[F_\omega(\hat X;\cdot)]\dd\omega\Big],\qquad F_\omega=\bar\chi_Dg_\omega,\quad g=\hat\chi_Qf ,
+\end{equation}
+where the labels belong to cells with sides between $l_1$ and $2l_1$, $l_1=20\varrho$, and $n_0,s_0$ are any numbers as in \eqref{h:eq:s0} with $c_1=\frac1{10}$. Here and in \eqref{h:eq:DX} $\E_{\rm tr}$ is the mean over the law of the partition in \cite[Section 8.1]{J} with $l_1$ in place of $l$. This law is invariant under translations, so Theorem~\ref{h:thm:large} and Proposition~\ref{h:prop:singlets} hold for it. \emph{$\cD_Q$ is the excess of the kinetic energy over the one-body form near $Q$, for large cells and without any surface.} By Theorem~\ref{h:thm:large} for every small $\delta$ with $n_0\ge\delta^{-3}$ and large $R$, in the scaled units, with $\cK=R^2k$,
+\begin{equation}\label{h:eq:DX}
+ c\,R^2\,\E_{\rm tr}\cX\le\cD_Q+C\delta\big(\cK_{5Q}+n_{5Q}\big),\qquad\cX\text{ for }g=\hat\chi_Qf .
+\end{equation}
+Let $q_Q$ be the sum of the three numbers (i), (ii), (iii) of \cite[Section 11]{J} for $Y=Q$, where now (ii) is the sum over $i$, $\hat X$ and the bonds between $x\in I$ and $y\in E\cap Q$ of the left side in Lemma~\ref{h:lem:hop}, or of $\norm{f(\hat X;x)}^2$ or $\norm{f(\hat X;y)}^2$ if $y\in\hat X$ or $x\in\hat X$.
+
+\begin{proposition}\label{h:prop:crude2}
+Let $s_1\ge\zeta^{-1}$ and $n_0\ge\zeta^{-6}$. For large $R$ the mean of $R^2q_Q$ over $\tau$ and $\cP$ is at most
+\[
+ \frac C{s_1}\Big((\zeta+\epsilon_R)\big(\cK_{5Q}+n_{5Q}\big)+\zeta^{-1}(\cD_Q)_+\Big) .
+\]
+\end{proposition}
+\begin{proof}
+(iii) is clear, and (i) follows from \cite[(10.2)]{J} with Lemmas \ref{h:lem:texture2} and \ref{h:lem:gradS}. For (ii) we use Lemma~\ref{h:lem:hop}. A given bond connects $I$ and $E$ with a probability of at most $C/(s_1R)$. We go through the terms, and write lattice units with $k$ and $n$ on $5Q$.
+\begin{itemize}[leftmargin=1.4em]
+\item The first term, together with the blocked surface bonds ($x\in\hat X$ or $y\in\hat X$, whose norms belong to $k$), gives $\frac C{s_1R}k$.
+\item $l^{-4}+\varrho^{-2}$ gives $\frac C{s_1R}\big(l^{-4}+\frac\zeta R\big)n=\frac C{s_1}\big(\zeta+\frac R{l^4}\big)R^{-2}n$.
+\item The first and the third term of $\Sigma'$ give at most $\frac C{s_1R}l^2k$ by \cite[Lemmas 2.1 and 2.2]{I}. For the last term, fix $\cP$ first. Only wall bonds $\langle x,y\rangle$ of $\cP$ can connect $I$ and $E$, each with a conditional probability of at most $\frac{Cl}{s_1R}$ with respect to $\tau$. Within a distance of at most $3\varrho$ from a cell $D''$ with at least $\frac12\abs{D''}$ holes there are at most $C\varrho^2/l$ wall bonds of $\cP$, hence at most $C\varrho^2/l$ holes $x$ at such bonds. Multiplying by $\frac{Cl}{s_1R}\cdot\frac{l^2}{\varrho^2}$ gives at most $\frac{Cl^2}{s_1R}$ for this cell, whose kinetic energy is at least $c$ by \cite[Lemma 2.1]{G}. We sum over the cells of $\cP$ and then average over $\cP$, and get $\frac C{s_1R}l^2k$. All of them have a factor $l^2/R\to0$.
+\item The second term of $\Sigma'$. By Proposition~\ref{h:prop:singlets} with $g=\hat\chi_Qf$ and with $l_1$ in place of $l$, and by \eqref{h:eq:DX}, we get
+\[
+ \frac C{s_1R}\,l_1^2\Big(\E_{\rm tr}\cX+\delta(k+R^{-2}n)+(s_1R)^{-2}n\Big),\qquad\frac{l_1^2}R\le CK=\frac C\zeta .
+\]
+We multiply with $R^2$. The first term is at most $\frac C{s_1\zeta}\big((\cD_Q)_++C\delta(\cK_{5Q}+n_{5Q})\big)$. Since $n_0\ge\zeta^{-6}$, we can take $\delta=\zeta^2$ for large $R$, where $c_0$ is so small that $\zeta^2\le\delta_1$. The last term is $\frac C{s_1\zeta}s_1^{-2}n\le\frac{C\zeta}{s_1}n$.\qedhere
+\end{itemize}
+\end{proof}
+
+\section{Joining two states in two dimensions}\label{h:sec:joining}
+Now we use the scaled units of \cite{J}, with $d=2$: $\cE_Y$ is defined with $R^2J\sum_{\langle x,y\rangle\subset Y}(\frac a2-\langle P_{xy}\rangle)$, and $\kappa$ is the number with $\int(p^2-\kappa)_-\dd p=a$ in two dimensions. The boxes, planes and cubes are two-dimensional, the directions $n$ still lie in $\R^3$. For $Q\in\cQ$ let
+\[
+ \gamma(Q)=\beta(Q)+\big(\cK_{5Q}-C_2s_1^2\big)_++(\cD_Q)_+ ,
+\]
+and for a state $\Phi$ let $\nu_{\cD}(\Phi)$ be the mean of $(\cD_Q)_+/\abs Q$ over all translations of $\Phi$.
+
+\begin{proposition}\label{h:prop:G2}
+There is a constant $C_1$, and for every $w\ge C_1$ there is $\eta_0(w)>0$, such that for every $0<\eta\le\eta_0(w)$ there is a number $C_w$, which depends only on $w$ and $\eta$, with the following property for all $s_1\ge C_w$, $n_0\ge C_w$, $R\ge R_0$ and $L\ge L_0$ as in \cite[Proposition 7.1]{J}, where $R_0$ and $L_0$ depend also on $n_0$, all $s_0$ as in \eqref{h:eq:s0} and all $O$ as in \cite{J}. The types of the cells $K$ are defined with the labels $\omega$ of the small cells and with the sets $\Omega_\omega$ in \eqref{eq:Omega}. For $0\le\varepsilon\le1$ and all states $\Psi$ and $\Phi$ on $\Lambda$ with $\cE_\Lambda(\Phi)\le(-p_L+\varepsilon)\abs\Lambda$
+\[
+ \begin{aligned}
+ \E\,\cE_I(\Psi)\ge{}&-p_L\,\E\abs I-\varepsilon\abs\Lambda-\Big(\frac{C_1}w+C_1\nu_\emptyset(\Phi)+C_w\nu_{\rm b}(\Phi)+C_w\nu_{\cD}(\Phi)\Big)s_1n_O\\
+ &-\frac{C_1}{s_1}\sum_{Q\in\cQ_O}V_\emptyset(Q)-\frac{C_w}{s_1}\sum_{Q\in\cQ_O}\min\big(\gamma(Q),s_1^2\big) .
+ \end{aligned}
+\]
+\end{proposition}
+The constants $C_1$ and $C_w$ do not depend on $n_0$ and $s_0$. So these two numbers can be chosen after $s_1$.
+\begin{proof}
+The proof is the one in \cite[Sections 12 to 14]{J}. The spinors $\chi_k$ and the bound for the energy of the sea in \cite[Section 13]{J}, which are taken from \cite{VII}, do not depend on the dimension. We list what changes.
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+\item \emph{Labels.} There are no readings, so $\sigma=\omega$. In the proof of \cite[Lemma 12.1]{J} it is used that the set $\Omega_\omega\cap B'$ is determined by the labels of the cells in $E$. This is clear from \eqref{eq:Omega}. It is also used that the density matrix for the labels in $E$ is a conditional expectation of the one for all labels. This holds because the labels of a cell in $I$ resolve the identity.
+\item \emph{Full cells.} In Lemma 12.3 of \cite{J} the functions $N$ and $\cS F$ are convolutions with two different kernels for $u\ge2\zeta$, both of the size $\varsigma\zeta$ in the scaled units. The proof uses only the bounds of these kernels and that $\cS$ is a convolution with a real and even kernel. The error is $C\zeta^2\abs K+C_w\eta'^{1/2}+\epsilon_R\le1$ for one cell in place of $w$, since $\abs K\le w^2$.
+\item \emph{The new state.} The operator $T_\omega$ is a contraction, and this is all that is used for the isometry $V$. In the proof of \cite[Lemma 13.1]{J} it was used that $T_\omega$ is the identity next to the surface. Now $A_1^*\delta_y=T_\omega^*\delta_y$ is a multiple of $\delta_y$ for $r(y)<\varsigma^{-1}$ by \eqref{h:eq:Tsurface}. If the hole is at $x\in I$, there is a spin in the state $\xi_\omega(y)$ at $y\in E$, and this spin comes to $x$ if the hole moves to $y$. For $x,y\notin\hat X$ the kinetic energy of the bond is the left side in Lemma~\ref{h:lem:hop}, summed over $\hat X$ and $i$. The blocked cases are bounded above by the norm terms in the definition of $q_Q$, because $T_\omega$ is a contraction. Thus the total contribution of the bonds through the surface is at most (ii). The part of the hole that goes to the auxiliary space has no kinetic energy.
+\item \emph{Powers of $w$ and $s_1$.} For every $Q$ there are at most $Cs_1/w$ cells $K$ in the layer. A full cell costs at most $C$, a full cell with a point where $\abs{n'+p}\le\frac2w$ costs at most $Cw^2$, and this has the probability $Cw^{-2}$ with respect to $p$ in the unit sphere of $\R^3$. An empty cell costs at most $Cw$ if it meets $\{u\le3\}$ or $\{4w-1\le u\le4w+1\}$. With $\mathsf V=w\,\E'\#\{\dots\}$, $\mathsf Z_p=w^2\,\E'\#\{\dots\}$ and $w\cdot\frac w{s_1}\le\frac C{s_1}\abs K$ all the sums are as before with $s_1$ in place of $s_1^2$.
+\item \emph{Places with too much energy.} In the proof of \cite[Lemma 14.1]{J} there are at most $C_\varepsilon2^m$ boxes with $4-v$ of the order $2^{-m}$ near a unit cube, and $\sum_m2^{-4m}2^m\le C$. In the last layer $\rho\le R^2$, and this is multiplied with $C_\varepsilon R^{-4}$. A cube is hot if $R^2q_Q+\mathsf B(Q)>s_1$.
+\item \emph{The mean over the surfaces.} In place of \cite[Proposition 11.1]{J} we use Proposition~\ref{h:prop:crude2}. By \cite[Lemma 2.1]{G} $n_{5Q}\le C\cK_{5Q}+Cs_1^2$. So the mean of $R^2q_Q$ is at most $\frac Cws_1+\frac C{s_1}(\cK_{5Q}-C_2s_1^2)_++\frac{C_w}{s_1}(\cD_Q)_+$, and the minimum with $s_1$ is taken as before. For $\Phi$ we take the mean over the translations.\qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{remark}
+\label{h:rem:collar}
+In \cite[Section 15]{J}, the collar for one-body operators, it is assumed that $s_0\to\infty$ and $2^{n_0}s_0/R\to0$ as $R\to\infty$. We keep these two conditions there. They are compatible with \eqref{h:eq:s0}, for example for $s_0=\lceil R^{0.96}\rceil$ and $c_1=\frac1{10}$. The normalized kernel factors in the difference estimates change from $b^{-3},b^{-6}$ to $b^{-2},b^{-4}$; these factors cancel against the corresponding numbers of sites. The removal argument has $O(2^m)$, rather than $O(2^{2m})$, boxes in a shell. The remaining boundary prices have the two-dimensional powers of $w$ and $s_1$ listed in (4) and (5). The matrix $A(x,y)$ of the form $\bar{\mathcal Q}$ enters at two places. For the energy of the new operator, $R^2\bar{\mathcal Q}$ is estimated from above by the form with $1$ in place of $A$. For the places with too much energy, the inequality for one pair of points in the proof of \cite[(15.1)]{J} is used in the norm $\ip{\cdot}{A(x,y)\,\cdot}^{1/2}$, with $A\le1$ in the error term and with $A\ge\alpha$ in the negative term. Besides $\alpha\le A\le1$, our form has the following property: write $P'(x)=\lvert\bar\chi(x)\rangle\langle\bar\chi(x)\rvert$ for the direction projector, without the factor $\mathbf1_\Omega$. If $P'(x)=P'(y)=P_0$, then $A(x,y)=\alpha I+(1-\alpha)P_0$, and $A(x,y)P_0=P_0$, see \cite[(4.1)]{III}. So on functions taking values in the constant one-dimensional range of $P_0$, $\bar{\mathcal Q}$ agrees with the scalar form defining $\Gamma_R$ and $\kappa_R$, and the sea and the volume cancel as in \cite[Section 15]{J}. In all other comparisons only $\alpha\le A\le1$ with some fixed $\alpha\in(0,1)$ is used. In \cite[Section 15]{J} we keep $N=\cS n$ as there. The wide window is used only for states with labels. So \cite[Proposition 15.1]{J} holds for $d=2$ and our form.
+\end{remark}
+
+\section{The energy near a contour}\label{sec:onebody2}
+In this section and the next one we use the scaled units and prove Proposition~\ref{prop:leaf2}. We follow \cite[Sections 4 to 6]{J}. What is not mentioned is the same as there.
+
+\subsection{The excess on the square lattice}\label{sec:excess2}
+We fix a number $\alpha$ with $0.466<\alpha<\alpha_2=\frac1{\pi-1}$. Let $\bar{\mathcal Q}$ be the form of \cite[(4.1), (4.2)]{III} with this $\alpha$ and $\theta=1-\alpha$. It depends on an integer $n_0$, on the threshold $\delta_1$ (called $\delta$ in \cite{III}), for which we take the fixed universal number of Section~\ref{h:sec:large}, and on a number $s_0$. The shifts are $\sigma\bs e_a$ in the scaled units, with $2^{-n_0-1}\epsilon\le\sigma\le\epsilon$. As in \cite[Section 4.1]{J} we take $\epsilon=\epsilon(R)\to0$ for every $n_0$, so slowly that all errors that go to zero for fixed $\epsilon$ as $R\to\infty$ still go to zero, and $R^{c}\epsilon(R)\to\infty$ for every $c>0$. In Sections \ref{sec:onebody2} and \ref{sec:leaf2} we choose the integer $s_0$ so that $2^{n_0}s_0/R\in[\frac12\epsilon(R),\epsilon(R)]$. All references below to the form and to the one-body collar use this choice. It satisfies \eqref{h:eq:s0} for large $R$ and then large $L$, and also $s_0\to\infty$ and $2^{n_0}s_0/R\to0$, as in \cite[Section 15]{J}. The unit vectors $\chi(x)$ are given at all sites, and $P(x)=\one_\Omega(x)\kb{\bar\chi(x)}$. Let
+\[
+ \mathsf h(q)=\sum_a\int\frac{2-2\cos\sigma q_a}{\sigma^2}\dd\nu(\sigma),\qquad\int(\mathsf h(q)-\kappa_R)_-\dd q=a
+\]
+and
+\[
+ \cT(\Gamma,P)=R^2\bar{\mathcal Q}(\Gamma)-\kappa_R\Tr\Gamma+a\,v(\Omega)
+\]
+for $0\le\Gamma\le P$ and a finite set $\Omega$. So $\kappa_R\to\kappa_2$ as $R\to\infty$. With $\mm=\one_\Omega\nn$, where $\nn$ is the direction of $P$, and $e_\pm=(\mathsf h-\kappa_R)_\pm$ let
+\[
+ \mathfrak d(x)=\tr\big(e_+^{1/2}\Gamma e_+^{1/2}\big)(x,x)+\tr\big(e_-^{1/2}(P-\Gamma)e_-^{1/2}\big)(x,x)+\int_{\abs z\le1}\abs{\mm(x+z)-\mm(x)}^2\dd z .
+\]
+\begin{lemma}\label{lem:excess2}
+For each fixed $n_0$, with $\epsilon(R)$ chosen as above and $R$ sufficiently large, there is an absolute constant $c>0$, independent of $n_0$, $\epsilon$ and $R$, such that $\cT(\Gamma,P)\ge c\int\mathfrak d\dd x$ for all $(\Gamma,P)$ on $\Z^2$ as above, without an error term. The admissibility threshold for $R$ may depend on $n_0$.
+\end{lemma}
+\begin{proof}
+Let $\cT_0$ be $\cT$ with $0.466$ in place of $\alpha$. It is an affine function of $\Gamma$, so for its lower bound we may assume that $\Gamma$ is a projection. By \cite[Lemma 4.1 and Theorem 2.3]{III}
+\[
+ \cT_0(\Gamma,P)\ge\int\tr\abs{\hat N(K)}^2J(K)\dd K,\qquad N=\one_\Omega\,\nn\cdot\bs\sigma ,
+\]
+and the volume term is exactly $a\,v(\Omega)$. For the map $\Phi$ in \cite[Section 12]{III} it is shown there that $J(K)\ge\frac12c_0\min(\abs K,1)^2$ for small and moderate $K$, and $J(K)\ge\frac{\rho_{\rm disk}}4\cdot0.84-o(1)$ for large $K$, where $\rho_{\rm disk}$ (called $\rho_0$ in \cite{III}) is the density of the filled disk of radius $1$, and $c_0$ is an absolute constant that comes from \cite[Proposition 3.2]{III}. The $o(1)$ goes to zero if first the cut-offs there are large and then $\epsilon$ is small. How large and how small depends on $n_0$, but $c_0$ does not. So $J(K)\ge c\min(\abs K,1)^2$ on the whole torus of momenta. The factor $1+\zeta$ in \cite[Proposition 4.2]{III} comes only from $\int(w-\mu)_-$ and does not occur here. Since $\tr\abs{\hat N}^2=2\abs{\hat\mm}^2$, $\cT_0$ is at least a constant times the integral of the last term of $\mathfrak d$.
+
+Let $F$ be a function with the density matrix $\Gamma$, $\Delta=\Delta_{\sigma,a}F(x)$ and $y=x+\sigma\bs e_a$. For the pairs $x,y$ with $\norm{P'(x)-P'(y)}\le\delta_1$, where $P'(x)=\kb{\bar\chi(x)}$, the summand of $\bar{\mathcal Q}$ is
+\begin{equation}\label{eq:summand}
+ \tfrac12\big(\norm{P'(x)\Delta}^2+\norm{P'(y)\Delta}^2\big)+\tfrac\alpha2\big(\norm{(1-P'(x))\Delta}^2+\norm{(1-P'(y))\Delta}^2\big),
+\end{equation}
+and for the other pairs it is $\norm\Delta^2$. Let $W\ge0$ be the sum of the last bracket in \eqref{eq:summand}, divided by $2\sigma^2$, over the first kind of pairs, that is,
+\[
+ W=\frac12\sum_a\int\frac{\dd\nu(\sigma)}{\sigma^2}\sum_{x:\,\norm{P'(x)-P'(y)}\le\delta_1}\Big(\norm{(1-P'(x))\Delta}^2+\norm{(1-P'(y))\Delta}^2\Big),\qquad y=x+\sigma\bs e_a .
+\] Then $\cT=\cT_0+(\alpha-0.466)W$, so $W\le C\cT$. Since $\Tr e_-P=a\,v(\Omega)$, the first two terms of $\mathfrak d$ have the integral $\Tr\mathsf h\Gamma-\kappa_R\Tr\Gamma+a\,v(\Omega)=\cT+(1-\alpha)W$.
+\end{proof}
+The rest of \cite[Section 4.1]{J} and \cite[Section 4.2]{J} uses only this lemma, the function $\mathsf h$ and $0\le\Gamma\le P$, and is written for general $d$. So for a pair $(\Gamma,P)$ on $\Lambda$ we have numbers $\cT_Q$ for the cubes $Q$ with
+\begin{equation}\label{eq:TQ2}
+ \cT(\Gamma,P)\ge c\sum_Q\cT_Q-o(1)V\quad(L\to\infty),\qquad\cT_Q\ge c_{\eta,w}\gamma_Q(\Gamma,P),
+\end{equation}
+\[
+ \gamma_Q(\Gamma,P)=\sum_{K\ {\rm bad},\ K\cap3Q\ne\emptyset}\big(1+\Tr\one_{B_K}\Gamma\big)+\big(q_{3Q}(\Gamma)-9C_2s_1^2\big)_+ ,
+\]
+and \cite[Lemma 4.4]{J} holds with $d=2$: for $u=\Tr\chi_Q\Gamma\chi_Q/(\rho_*s_1^2)$ we have $\cT_Q\ge cb^{1/2}(1+u)s_1$ if $\frac b9\le u\le1-\frac b2$ or $u\ge2$, $\cT_Q+\cT_{Q'}\ge cs_1$ if $u\ge1-2b$ and $u'\le\frac b3$ for neighbors $Q,Q'$, and $\cT_Q\ge c/s_1$ if $u\le\frac b3$ and $\Tr\chi_Q\Gamma\chi_Q\ge\frac1{64}$, for $b\le b_*$, small $\eta$ and large $s_1$.
+
+\subsection{Labels of two sizes}\label{sec:two}
+Let $l=\lceil R^\lambda\rceil$, $\frac13<\lambda<\frac12$, be the side of the small cells, and $l_1=20\varrho$, $\varrho=\lceil(R/\zeta)^{1/2}\rceil$, $\zeta=c_0/w$, the side of the large cells of Section~\ref{h:sec:result}. We take a random partition $\cP_2$, which has with probability $\frac12$ the law of the partition into small cells in \cite[Section 8.1]{J}, and with probability $\frac12$ the same law with $l_1$ in place of $l$. It is independent of everything else. $\E_*$ is the mean over $\cP_2$ and over the labels $\omega$ of its cells with the weights $\norm{f_\omega}^2$. We write $\sigma$ for the pair of $\cP_2$ and $\omega$. Let $\sY$ be the union of the cubes at a distance of at most one from the cubes that are not void, let $\Omega_\sigma$ be the union of the cells $D\subset\sY$ with $\abs{B_D}\le\tau_0\abs D$, and as in \cite[Section 4.3]{J}
+\[
+ \Gamma=\one_{\Omega_\sigma}\Gamma_\sigma\one_{\Omega_\sigma},\qquad P=\one_{\Omega_\sigma}P_\sigma .
+\]
+Since $l$ and $l_1$ are much smaller than $R$, we have by Section~\ref{sec:noread} for both sizes
+\begin{equation}\label{eq:outside2}
+ \E_*\Tr\one_{A\setminus\Omega_\sigma}\Gamma_\sigma\le\epsilon_R\,\cK_{A^+}(f)
+\end{equation}
+for every set $A$, where $\epsilon_R\to0$ as $R\to\infty$ for fixed other parameters. The numbers $\beta(Q)$ and $V_\emptyset(Q)$ in Section~\ref{h:sec:joining} belong to the labels of the small cells, so they are at most twice the corresponding means over both sizes. With this change \cite[(4.7) and Lemma 4.5]{J} hold for $d=2$ with the same proofs.
+
+For a function $\chi:\Lambda\to[0,1]$ with a Lipschitz constant of at most $C/s_1$ in the scaled units let $\cK[\chi f]$ be $R^2$ times the kinetic energy of the functions $\chi(x)f(\hat X;x)$, summed over $i$, as in Section~\ref{h:sec:conv2}, and
+\[
+ \cD[\chi f]=\cK[\chi f]-R^2\,\E_1\sum_i\sum_{\hat X}\int\bar{\mathcal Q}[\bar\chi_{D(\cdot)}\chi f_\omega(\hat X;\cdot)]\dd\omega ,
+\]
+where $\E_1$ is the mean over the partitions into large cells. So $\cD_Q=\cD[\hat\chi_Qf]$ in \eqref{h:eq:DQ}. By Theorem~\ref{h:thm:large} for every $\delta'>0$, $n_0\ge n_0(\delta')$ and large $R$
+\begin{equation}\label{eq:Dlower}
+ \cD[\chi f]\ge-\delta'\big(\cK[\chi f]+\ip{\chi f}{\chi f}+s_1^{-2}n_{\chi}\big) ,
+\end{equation}
+where $\ip{\chi f}{\chi f}$ is the mean of $\sum_i\chi(x_i)^2$, and $n_\chi$ the mean number of the holes at a distance of at most $1$ from $\supp\chi$. The same holds with small cells in place of the large ones, by Theorem~\ref{h:thm:large} with $c_1=\min(\frac1{10},\lambda-\frac13)$. The condition \eqref{h:eq:s0} holds for this $c_1$ too, because $R^c\epsilon(R)\to\infty$ for every $c>0$.
+
+\subsection{The reduction}\label{sec:reduction2}
+Let $\mathcal O$, $I$, $E$, $\varphi$, $\psi$, $\tilde\psi$, $\cG_E'$, $\cT_E$ and $q_E$ be as in \cite[Section 4.4]{J}. So $\varphi(x)^2$ is the probability of $x\in E$, and $\psi^2+\tilde\psi^2=1$. For a set $\mathcal S$ of cubes let $\#_u\mathcal S=\sum_{Q\in\mathcal S}(1+\langle u_Q\rangle)$, and $\#$ is always the ordinary number of elements. We need the estimate for the changes of $\varphi$ also for the shifts of $\bar{\mathcal Q}$. The proof of \cite[(4.8)]{J} gives for $y=x+\sigma\bs e_a$ with $R^{-1}\le\sigma\le1$
+\begin{equation}\label{eq:phi2}
+ \abs{\varphi(y)^2-\varphi(x)^2}\le\frac{C\sigma}{s_1}\Big(\varphi(x)^{4/3}+\frac{\sigma^2}{s_1^2}\Big)\le\delta'\varphi(x)^2+C_{\delta'}\frac{\sigma^3}{s_1^3}\qquad(0<\delta'\le1).
+\end{equation}
+
+\begin{proposition}\label{prop:reduction2}
+Let $s_1$ and $\delta>0$ be given, $n_0$ and $\tau_0$ suitable, and $R\ge R(s_1,\delta,n_0,\tau_0)$. Let the cubes at a distance of at most $3$ from the boundary of $\mathcal O$, on both sides, belong to $\sF$ and have been read. Let $\mathcal A$ be a set of cubes such that for every $Q\in\mathcal A$ we have $\varphi\psi=1$ on $5Q$. Then
+\begin{multline*}
+ \E\,\cG'_E(f)\ge\E\,\E_*\big[(1-\delta)\cT_E(\psi\Gamma\psi,P)+\tfrac\delta4q_E(\psi\Gamma\psi)\big]+\cK[\tilde\psi f]-m\ip{\tilde\psi f}{\tilde\psi f}\\
+ +c\sum_{Q\in\mathcal A}(\cD_Q)_+-C\delta s_1^2\,\#_u\mathcal S_1-C\,\#_u\mathcal S_2-C\,\#_u\mathcal S_3-o(1)V\qquad(L\to\infty).
+\end{multline*}
+Here $\mathcal S_1$ is the set of the cubes $Q$ that are not void and for which $Q$ or a neighbor of $Q$ meets $E$ for some $\tau$, $\mathcal S_2$ the set of the cubes $Q$ such that $\nabla\varphi\ne0$ or $\nabla\psi\ne0$ somewhere on $Q$ or on a neighbor of $Q$, and $\mathcal S_3$ the set of the cubes at a distance of at most $2$ from $\mathcal A$. (The shifts in $\bar{\mathcal Q}$ are shorter than a cube. So a pair of points at which $\varphi$ or $\psi$ has different values lies in the cubes of $\mathcal S_2$.)
+\end{proposition}
+\begin{proof}
+\emph{Step 1, the exchange.} This is Step 1 in the proof of \cite[Proposition 4.6]{J}, for each of the two sizes of cells separately. For a cell $D\subset\sY\cap E$ the exchange is estimated in Section~\ref{sec:noread}. So the volume term minus the exchange in $\cG_E'$ is at least $\E_*a\,v(\Omega_\sigma\cap E)-C(\tau_0+\epsilon_R)s_1^2\,\#_u\mathcal S_1-o(1)V$, and we choose $\tau_0\le\delta$.
+
+\emph{Step 2, cut-offs.} For the kinetic energy nothing changes: for every $\delta'>0$ and large $R$
+\begin{equation}\label{eq:cutoffs2}
+ \E\,R^2k'_E(f)\ge(1-\delta')\,\cK[\varphi\psi f]+\cK[\tilde\psi f]-C\,\#_u\mathcal S_2 .
+\end{equation}
+For $\bar{\mathcal Q}$ we claim that
+\begin{equation}\label{eq:cutQ2}
+ (1+C\delta')\,R^2\bar{\mathcal Q}(\varphi\psi\Gamma\psi\varphi)\ge\E\,R^2\bar{\mathcal Q}_E(\psi\Gamma\psi)-\big(Cs_1^{-2}+C_{\delta'}\epsilon(R)\big)\Tr\one_{\mathcal S_2}\Gamma .
+\end{equation}
+Let $F$ be a function with the density matrix $\psi\Gamma\psi$, and consider a pair $x$, $y=x+\sigma\bs e_a$. We use the identity
+\begin{multline*}
+ \norm{\varphi(y)v_1-\varphi(x)v_2}^2=\varphi(x)\varphi(y)\norm{v_1-v_2}^2\\
+ +\tfrac12\big(\varphi(y)^2-\varphi(x)^2\big)\big(\norm{v_1}^2-\norm{v_2}^2\big)+\tfrac12\abs{\varphi(x)-\varphi(y)}^2\big(\norm{v_1}^2+\norm{v_2}^2\big) .
+\end{multline*}
+The probability $\Prob_{xy}$ that both points lie in $E$ is at most $\min(\varphi(x)^2,\varphi(y)^2)$. If the summand of $\bar{\mathcal Q}$ is $\norm\Delta^2$, then we take $v_1=F(y)$ and $v_2=F(x)$. In the other case the summand is \eqref{eq:summand}. For the first bracket there we take $v_1=F(y)$, $v_2=P'(y)F(x)$ for the term with $P'(y)$, and $v_1=P'(x)F(y)$, $v_2=F(x)$ for the other one. Let $A_1=\norm{(1-P'(y))F(x)}^2$ and $A_2=\norm{(1-P'(x))F(y)}^2$. Then the last bracket in \eqref{eq:summand} is $A_1+A_2$, and with $\varphi F$ in place of $F$ it is $\varphi(x)^2A_1+\varphi(y)^2A_2\ge\Prob_{xy}(A_1+A_2)$. So the summand for $\varphi F$ is at least $\Prob_{xy}$ times the summand for $F$, plus
+\[
+ \tfrac12\big(\varphi(y)^2-\varphi(x)^2\big)\big(\norm{F(y)}^2-\norm{F(x)}^2\big)+\tfrac14\big(\varphi(y)^2-\varphi(x)^2\big)(A_1-A_2) ,
+\]
+where the second term occurs only in the second case. The first term is the same for all pairs. Its sum over all $x$ is a sum by parts, and since the second differences of $\varphi^2$ with the shift $\sigma$ are at most $C\sigma^2/s_1^2$, it gives the first error in \eqref{eq:cutQ2}. If $\varphi(y)\ge\varphi(x)$, then the second term is by \eqref{eq:phi2} at least
+\[
+ -\tfrac14\delta'\varphi(y)^2A_2-C_{\delta'}\sigma^3s_1^{-3}\norm{F(y)}^2 ,
+\]
+and the other case is the same with $A_1$ and $F(x)$. The first part is at most $C\delta'$ times the summand for $\varphi F$, which contains $\frac\alpha2\varphi(y)^2A_2$. The second part is divided by $\sigma^2$, and since $\sigma\le\epsilon(R)$, it gives the last error. \emph{In \cite{J} the second term was compensated because $\alpha\ge\frac12$. This is not so for $d=2$, and here it is not needed.}
+
+\emph{Step 3, the reduction for one hole.} Let $\phi=\varphi\psi$, which has a Lipschitz constant of at most $C/s_1$, and let $n_\phi\le Cs_1^2\,\#_u\mathcal S_1$ be the mean number of the holes at a distance of at most $1$ from its support. By \eqref{eq:Dlower} for the small cells and by the definition of $\cD[\phi f]$, for every $\delta'>0$, suitable $n_0$ and large $R$,
+\begin{equation}\label{eq:halves}
+ (1+\delta')\cK[\phi f]\ge\E_*R^2\bar{\mathcal Q}(\phi\,\Gamma_\sigma\phi)+\tfrac12\cD[\phi f]-C\delta'n_\phi .
+\end{equation}
+In the first term on the right side both sizes occur with the weight $\frac12$. The change from $\Gamma_\sigma$ to $\Gamma$ costs a factor $1+\delta'$ and at most $\delta'(\cK[\phi f]+n_\phi)$ for large $R$, as in \cite{J}, because \eqref{eq:outside2} holds for $\phi f$ in place of $f$ too, and $R^2\bar{\mathcal Q}$ is a bounded form for given $n_0$ and $\epsilon$, where $\epsilon(R)$ goes to zero slowly.
+
+\emph{Step 4, the excess near the cubes of $\mathcal A$.} The set $\mathcal A$ is a union of at most $C$ classes such that the sets $5Q$ for different cubes $Q$ of one class have a distance of at least $s_1$. We take the class for which the sum of $(\cD_Q)_+$ is largest, and let $\mathcal A'$ be the set of its cubes with $\cD_Q>0$. The functions $\hat\chi_Q$, $Q\in\mathcal A'$, have disjoint supports, so by the choice of $\hat\chi_Q$ before \eqref{h:eq:DQ} the function $\chi'=(1-\sum_{Q\in\mathcal A'}\hat\chi_Q^2)^{1/2}$ has a Lipschitz constant of at most $C/s_1$. For a partition of unity $\sum_j\chi_j^2=1$ and vectors $v_1,v_2$ we have
+\[
+ \sum_j\norm{\chi_j(y)v_1-\chi_j(x)v_2}^2=\norm{v_1-v_2}^2+\sum_j\abs{\chi_j(x)-\chi_j(y)}^2\re\ip{v_1}{v_2} ,
+\]
+and the same with a quadratic form $\ip\cdot{A(x,y)\,\cdot}$ in place of the norm. We use this for the bonds in $\cK$ and for the pairs in $\bar{\mathcal Q}$. In both cases the error is at most $Cs_1^{-2}$ for every hole in the cubes of $\mathcal S_3$. The function $\phi$ is one on the supports of the $\hat\chi_Q$. So
+\[
+ \cD[\phi f]\ge\sum_{Q\in\mathcal A'}\cD_Q+\cD[\chi'\phi f]-C\,\#_u\mathcal S_3 .
+\]
+By \eqref{eq:Dlower} $\cD[\chi'\phi f]\ge-\delta'(\cK[\chi'\phi f]+Cn_\phi)$, and $\cK[\chi'\phi f]\le\cK[\phi f]+C\,\#_u\mathcal S_3$ by the same identity, since the other terms in the sum are not negative. Together
+\begin{equation}\label{eq:gainD}
+ \cD[\phi f]\ge c\sum_{Q\in\mathcal A}(\cD_Q)_+-\delta'\cK[\phi f]-C\delta'n_\phi-C\,\#_u\mathcal S_3 .
+\end{equation}
+
+\emph{Step 5.} We insert \eqref{eq:gainD} and \eqref{eq:halves} into \eqref{eq:cutoffs2}, and use \eqref{eq:cutQ2}. The terms $\delta'\cK[\phi f]$ are absorbed on the left side. So with $H=R^2\bar{\mathcal Q}_E(\psi\Gamma\psi)$ we get, for small $\delta'$,
+\[
+ \E\,R^2k_E'(f)\ge(1-\tfrac\delta4)\,\E\,\E_*H+c\sum_{Q\in\mathcal A}(\cD_Q)_++\cK[\tilde\psi f]-C\delta s_1^2\,\#_u\mathcal S_1-C\,\#_u\mathcal S_2-C\,\#_u\mathcal S_3 .
+\]
+The rest is Step 4 in the proof of \cite[Proposition 4.6]{J}, with $\E_*$ for both sizes: for $n=\Tr\one_E\psi\Gamma\psi$ and $A=a\,v(\Omega_\sigma\cap E)$ we have
+\begin{gather*}
+ (1-\tfrac\delta4)H-\kappa_Rn+A=(1-\delta)\cT_E(\psi\Gamma\psi,P)+\tfrac34\delta H+\delta(A-\kappa_Rn),\\
+ \tfrac34\delta H\ge\tfrac34\alpha\delta\,q_E(\psi\Gamma\psi)\ge\tfrac\delta4q_E(\psi\Gamma\psi) ,
+\end{gather*}
+the mean of $\kappa_Rn$ is at most $Cs_1^2\,\#_u\mathcal S_1$, $\abs{m-\kappa_R}$ is as small as we like for large $R$, and the holes outside of $\Omega_\sigma$ are estimated with \eqref{eq:outside2}.
+\end{proof}
+
+\subsection{The input from the joining of two states}
+Let $\mathcal O$ be a union of cubes such that all cubes at a distance of at most $5$ from the boundary of $\mathcal O$, on both sides, belong to $\sF$ and have been read, and let $\partial\mathcal O$ be the set of the cubes at a distance of at most $3$ from the boundary. Let $\cK_Q=\cK_{5Q}(f)$ and
+\[
+ \gamma(Q)=\beta(Q)+\big(\cK_Q-C_2s_1^2\big)_++(\cD_Q)_+ .
+\]
+The constants are chosen as in \cite[Section 5]{J}, and $s_1\ge\zeta^{-1}$.
+\begin{proposition}\label{prop:glue2}
+For $L\to\infty$ and every state $f$ on the support of $\theta_\lambda$
+\[
+ \E\,\cG_I(f)\ge-p\,v(\mathcal O)-C_1\Big(\frac1w+b\Big)s_1\,\#\partial\mathcal O-\frac{C_w}{s_1}\sum_{Q\in\partial\mathcal O}\min\big(\gamma(Q),s_1^2\big)-o(1)V .
+\]
+\end{proposition}
+\begin{proof}
+As in the proof of \cite[Proposition 5.1]{J} this follows from Proposition~\ref{h:prop:G2} with $f$ in place of $\Psi$ there, and with our $\Psi$ in place of $\Phi$. It remains to show that $C_w\nu_{\rm b}(\Psi)$ and $C_w\nu_\cD(\Psi)$ are at most $\frac1w$ and that $\nu_\emptyset(\Psi)\le2\nu$. We use the proof of Proposition~\ref{prop:reduction2} for $\Psi$ with $E=\sY=\Lambda$ and $\varphi=\psi=1$, and with the set $\mathcal A$ of all cubes of any translate of the grid. So
+\[
+ o(1)V\ge\cG_\Lambda(\Psi)\ge(1-\delta)\,\E_*\cT(\Gamma,P)+c\sum_Q(\cD_Q)_+-C(\delta+s_1^{-2})V ,
+\]
+and by \eqref{eq:TQ2} the mean of $\sum(1+\Tr\one_{B_K}\Gamma)$ over the bad cells is at most $C_{\eta,w}(\delta+s_1^{-2})V$, and $\nu_\cD(\Psi)\le C(\delta+s_1^{-2})$. If $s_1$ is large depending on $w$, $\eta$ and $C_w$, and then $\delta$ is small and $R$ large, this is what we need. The claim for the empty cells follows as in \cite{J}.
+\end{proof}
+In \cite{J} the estimate for $\nu_{\rm b}(\Psi)$ did not need a large $s_1$. The error $s_1^{-2}$ comes from the partition of unity in Step 4. It is allowed, because $s_1$ is chosen after $w$, $\eta$ and $C_w$.
+
+\begin{proposition}\label{prop:one2}
+Let $(\Gamma,P)$ be as in Section~\ref{sec:two}, and $\psi=1$ on all cubes at a distance of at most $5$ from $\mathcal O$. For every $\tau$, $\cP$ and $\sigma$ there are $(\Gamma^{\rm new},P^{\rm new})$ on $\Lambda$, $0\le\Gamma^{\rm new}\le P^{\rm new}$, with $P^{\rm new}=P$ on $E$ and $\one_A\Gamma^{\rm new}\one_A=\one_A\psi\Gamma\psi\one_A$ for the set $A$ of the points of $E$ with a distance of at least $4$ from $I$, such that
+\begin{multline*}
+ \E\,\E_*\cT(\Gamma^{\rm new},P^{\rm new})\le\E\,\E_*\big[\cT_E(\psi\Gamma\psi,P)+\epsilon_R\,q_E(\psi\Gamma\psi)\big]+C_1\Big(\frac1w+b\Big)s_1\,\#\partial\mathcal O\\
+ +\frac{C_w}{s_1}\sum_{Q\in\partial\mathcal O}g(Q)+o(1)V,\qquad g(Q)=\min\big(\gamma(Q),s_1^2\big)+\E_*\min\big(\gamma_Q(\Gamma,P),s_1^2\big) .
+\end{multline*}
+\end{proposition}
+\begin{proof}
+This is \cite[Proposition 5.2]{J}. It follows from \cite[Proposition 15.1]{J}, which concerns one pair $(\Gamma,P)$ and holds for $d=2$ and $\alpha\in(0,1)$, see Remark~\ref{h:rem:collar}. The price there has two parts. The one with the bad cells and with $q$ is the second part of $g(Q)$. The other one is $\frac{C}{s_1}$ times the volume of the empty cells for $(\Gamma,P)$. The cubes near the boundary of $\mathcal O$ belong to $\sF$ and have been read. So by \cite[Lemma 4.5]{J} this volume is in the mean over $\sigma$ at most $Cb\,s_1^2$ plus a constant times the weighted bad-cell sums $\sum_K(1+\Tr\one_{B_K}\Gamma)$ occurring in $\gamma_Q(\Gamma,P)$, with the bounded enlargement of the set of cubes used in \cite[Lemma 4.5]{J}, together with the density lost in passing from $\Gamma_\sigma$ to $\Gamma$. The difference between $\Gamma_\sigma$ and $\Gamma$ costs at most $b\,s_1^2$ by \eqref{eq:outside2}, if $\cK_Q\le2C_2s_1^2$ and $R$ is large. If $\cK_Q$ is larger, then $\gamma(Q)\ge C_2s_1^2$, and we use that the volume is at most $Cs_1^2$. This gives the term with $b$ and the first part of $g(Q)$. The collar construction is applied separately to each $\sigma$. The empty-cell price and the truncation error are then averaged over $\sigma$; the same argument applies to either size of cells.
+\end{proof}
+
+\section{Proof of Proposition \ref{prop:leaf2}}\label{sec:leaf2}
+This is the proof in \cite[Section 6]{J} with one more term in the price and in the gain. We fix the constants in the order $b$, $w$, $\eta$, $M$, $s_1$, $\delta$, $n_0$, $\tau_0$, $R$. Let $f$ be a normalized state on the support of $\theta_\lambda$. We write $\Pay$ for $\langle\Pay\rangle_f$, and $\dist(Q)$ for the distance of $Q$ from $\sN$, in numbers of cubes. Throughout, distance between cubes is the Chebyshev distance between their grid indices, as in \cite{J}. By \cite[Lemma 3.3(c)]{J}
+\begin{equation}\label{eq:count2}
+ \#\{Q\in\sF:\dist(Q)\le M\}\le CM^2\Pay,\qquad\sum_{\dist(Q)\le M,\ Q\notin\sV}(1+\langle u_Q\rangle)\le C(M^2+s_1^2)\Pay .
+\end{equation}
+
+\emph{Step 1, a random collar.} For $10\le r\le M-10$ let $\mathcal O_r$ be the union of the cubes with $\dist(Q)>r$. Let $\cY$ be the set of the cubes with $\dist(Q)\le M$ and $\cK_Q\ge C_2s_1^2$, $\cY_r$ the set of the $Q\in\cY$ with $\dist(Q)\le r-8$, $\cY_r^+$ the set of the cubes at a distance of at most $5$ from $\cY_r$, and $\psi_r,\tilde\psi_r$ the functions of \cite[Section 6]{J}: $\tilde\psi_r=1$ on the sets $5Q$, $Q\in\cY_r$, and $\tilde\psi_r=0$ at a distance of more than $\frac12s_1$ from them. We use Proposition~\ref{prop:reduction2} with
+\[
+ \mathcal A_r=\{Q\in\sF:\ 6\le\dist(Q)\le r-9,\ Q\notin\cY_r^+\} .
+\]
+For these $Q$ we have $\varphi=\psi_r=1$ on $5Q$, because there is at least one cube between $5Q$ and every $5Q'$ with $Q'\in\cY_r$. The cubes of $\mathcal S_3$ have $4\le\dist(Q)\le M$, so they belong to $\sF$ and have been read, and $\#_u\mathcal S_3\le CM^2\Pay$. For $\mathcal S_2$ there are two cases. The cubes with $\nabla\varphi\neq0$ somewhere on them or on a neighbor belong to $\partial\mathcal O_r$ and to $\sF$ and have been read, so they cost at most $C\#\partial\mathcal O_r$. The cubes with $\nabla\psi_r\neq0$ somewhere on them or on a neighbor cost at most $C\sum(1+\langle u_Q\rangle)$, and this sum is the last term on the left side of \cite[(6.2)]{J} for $d=2$. So it is paid there by a part of the kinetic energy near $\cY_r$, and $c\sum_{\cY_r}\cK_Q$ remains. We take $r$ random with the probability $\pi_r=c\,2^{-r}$. As in \cite[(6.2), (6.3)]{J}, with Propositions~\ref{prop:glue2}, \ref{prop:reduction2} and \ref{prop:one2},
+\begin{multline}\label{eq:sum2}
+ \cG_\Lambda(f)\ge-p\,\big(V-s_1^2\#\sN\big)\\
+ +\E_r\Big[(1-\delta)\,\E\,\E_*\cT(\Gamma_r,P_r)+c\sum_{Q\in\cY_r}\cK_Q+c\sum_{Q\in\mathcal A_r}(\cD_Q)_+\Big]-\E_r{\rm Pr}_r-o(1)V ,
+\end{multline}
+\[
+ {\rm Pr}_r=C_1\Big(\frac1w+b+\frac1{s_1}\Big)s_1\#\partial\mathcal O_r+\frac{C_w}{s_1}\sum_{Q\in\partial\mathcal O_r}g(Q)+C\delta s_1^2\sum_{\dist(Q)\le M,\ Q\notin\sV}(1+\langle u_Q\rangle)+CM^2\Pay .
+\]
+Here $(\Gamma_r,P_r)$ is the pair of Proposition~\ref{prop:one2}. It is equal to $(\Gamma,P)$ on the cubes with $\dist(Q)\le r-3$ that do not meet the support of $\tilde\psi_r$.
+
+\emph{Step 2, the gain.} For every $r$ the bracket in \eqref{eq:sum2} is, up to $o(1)V$, at least
+\begin{equation}\label{eq:gain2}
+ 4c_*b^{1/2}s_1\Pay+c_w\sum_{Q\in\sF,\ 6\le\dist(Q)\le r-9}g(Q)-\delta\,C_{s_1,M}\Pay
+\end{equation}
+with an absolute $c_*$ and with $c_w$ depending on $w,\eta$. The first term is shown as in \cite{J}, with Lemma 4.4 there for $d=2$ and for every $\sigma$ of both sizes. For the second term let $Q\in\sF$ and $6\le\dist(Q)\le r-9$. If $Q\in\cY_r^+$, then $g(Q)\le2s_1^2$, and this is paid by a part of $c\sum_{\cY_r}\cK_Q$. Otherwise $Q\in\mathcal A_r$ and $Q\notin\cY$. So $\gamma(Q)=\beta(Q)+(\cD_Q)_+$. The second part is paid by the last sum in the bracket. For the first part and for $\gamma_Q(\Gamma,P)$ we have as in \cite{J} $\beta(Q)\le C\E_*\gamma_Q(\Gamma,P)+C\delta$, $(\Gamma_r,P_r)=(\Gamma,P)$ near $3Q$, and $\cT_Q\ge c_{\eta,w}\gamma_Q(\Gamma,P)$.
+
+\emph{Step 3, the price.} We have $\E_r\#\partial\mathcal O_r\le C\Pay$. So the first and the last term of the price are at most
+\[
+ \Big[C\Big(\frac1w+b+\frac1{s_1}\Big)+\frac{CM^2}{s_1}\Big]s_1\Pay ,
+\]
+and this is smaller than $c_*b^{1/2}s_1\Pay$, if $b\le b_*$, then $w$ is large, and $s_1$ is large depending on $b$ and $M$. A cube $Q$ belongs to $\partial\mathcal O_r$ only if $\abs{\dist(Q)-r}\le4$. So in the mean over $r$ the second term of the price is at most
+\[
+ \frac{C_w}{s_1}\sum_{6\le\dist(Q)\le M-6}2^{-\dist(Q)}g(Q) ,
+\]
+and the second term of \eqref{eq:gain2} is at least $c_wc\,2^{-\dist(Q)-9}g(Q)$ for every $Q$ with $6\le\dist(Q)\le M-19$. If $s_1$ is large, the gain is larger. For the $Q$ with $\dist(Q)>M-19$ we use $g(Q)\le2s_1^2$, and get at most $C2^{-M}M^2C_ws_1\Pay$. This is smaller than $c_*b^{1/2}s_1\Pay$ if $M$ is large depending on $b,w,\eta$. By \eqref{eq:count2} the terms with $\delta$ are at most $\delta C_{s_1,M}\Pay$, and this is small if $\delta$ is small depending on $b,s_1,M$. This proves Proposition~\ref{prop:leaf2}, and with it Theorems~\ref{thm:main} and \ref{thm:space}. \qed
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{CBS} M. Calandra, F. Becca and S. Sorella, Charge fluctuations close to phase separation in the two-dimensional $t$-$J$ model, Phys. Rev. Lett. \textbf{81} (1998), 5185--5188.
+\bibitem{CRT} P. Corboz, T. M. Rice and M. Troyer, Competing states in the $t$-$J$ model: uniform $d$-wave state versus stripe state, Phys. Rev. Lett. \textbf{113} (2014), 046402.
+\bibitem{EBHA} E. Eisenberg, R. Berkovits, D. A. Huse and B. L. Altshuler, Breakdown of the Nagaoka phase in the two-dimensional $t$-$J$ model, Phys. Rev. B \textbf{65} (2002), 134437.
+\bibitem{EKL} V. J. Emery, S. A. Kivelson and H. Q. Lin, Phase separation in the $t$-$J$ model, Phys. Rev. Lett. \textbf{64} (1990), 475--478.
+\bibitem{FLU} J. K. Freericks, E. H. Lieb and D. Ueltschi, Segregation in the Falicov--Kimball model, Comm. Math. Phys. \textbf{227} (2002), 243--279.
+\bibitem{G} D. Goel, Two holes bind and magnetic phases coexist in the repulsive Hubbard model, preprint, December 2026, doi:10.5281/zenodo.25442552.
+\bibitem{I} D. Goel, A phase-separated state gives the Hubbard doping energy within $3.6$ percent at strong repulsion and light doping, preprint, December 2026, doi:10.5281/zenodo.25581877.
+\bibitem{III} D. Goel, Splitting into two magnetic phases minimizes the Hubbard doping energy in two dimensions to leading order at strong repulsion and light doping, preprint, December 2026, doi:10.5281/zenodo.25584890.
+\bibitem{V} D. Goel, Strong repulsion gives the holes in the Hubbard model the energy of a liquid drop at every light doping, preprint, December 2026, doi:10.5281/zenodo.25587401.
+\bibitem{XJ} D. Goel, Strong exchange separates electrons and holes in the $t$-$J$ model into two phases at every density, preprint, December 2026, doi:10.5281/zenodo.25589225.
+\bibitem{VII} D. Goel, Strong enough repulsion makes large drops of holes round in the square and cubic Hubbard models, preprint, December 2026, doi:10.5281/zenodo.25589815.
+\bibitem{J} D. Goel, Light doping splits the 3D $t$-$J$ model into hole-free and hole-rich phases at every fixed weak exchange, preprint, December 2026, doi:10.5281/zenodo.25595349.
+\bibitem{HM} C. S. Hellberg and E. Manousakis, Phase separation at all interaction strengths in the $t$-$J$ model, Phys. Rev. Lett. \textbf{78} (1997), 4609--4612.
+\bibitem{HBS} W.-J. Hu, F. Becca and S. Sorella, Absence of static stripes in the two-dimensional $t$-$J$ model determined using an accurate and systematic quantum Monte Carlo approach, Phys. Rev. B \textbf{85} (2012), 081110.
+\bibitem{IL} L. B. Ioffe and A. I. Larkin, Two-dimensional Hubbard model with strong electron repulsion, Phys. Rev. B \textbf{37} (1988), 5730--5737.
+\bibitem{Ivanov} D. A. Ivanov, Antiferromagnetism and phase separation in the $t$-$J$ model at low doping: a variational study, Phys. Rev. B \textbf{70} (2004), 104503.
+\bibitem{KEL} S. A. Kivelson, V. J. Emery and H. Q. Lin, Doped antiferromagnets in the weak-hopping limit, Phys. Rev. B \textbf{42} (1990), 6523--6530.
+\bibitem{Kohno} M. Kohno, Ground-state properties of the two-dimensional $t$-$J$ model, Phys. Rev. B \textbf{55} (1997), 1435--1441.
+\bibitem{PL} W. O. Putikka and M. U. Luchini, Limits on phase separation for two-dimensional strongly correlated electrons, Phys. Rev. B \textbf{62} (2000), 1684--1687.
+\bibitem{Sandvik} A. W. Sandvik, High-precision ground state parameters of the two-dimensional spin-1/2 Heisenberg model on the square lattice, J. Stat. Mech. (2026), 043101.
+\bibitem{SCL} C. T. Shih, Y. C. Chen and T. K. Lee, Phase separation of the two-dimensional $t$-$J$ model, Phys. Rev. B \textbf{57} (1998), 627--631.
+\bibitem{Ueltschi} D. Ueltschi, Segregation in the asymmetric Hubbard model, J. Stat. Phys. \textbf{116} (2004), 681--697.
+\bibitem{WS} S. R. White and D. J. Scalapino, Phase separation and stripe formation in the two-dimensional $t$-$J$ model: a comparison of numerical results, Phys. Rev. B \textbf{61} (2000), 6320--6326.
+\end{thebibliography}
+\end{document}
