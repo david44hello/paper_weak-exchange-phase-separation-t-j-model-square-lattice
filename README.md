@@ -1,9 +1,9 @@
 # Light Doping Splits the Square-Lattice t-J Model into Hole-Free and Hole-Rich Phases at Every Fixed Weak Exchange
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v1` (2026-12-24)  
+**Version:** `v2` (2026-12-28)  
 **Permanent record:** https://mathpreprints.org/JVJNJ.JWJFB  
-**Preprint (Zenodo, v1):** https://doi.org/10.5281/zenodo.25595404  
+**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25703934  
 **All versions (Zenodo):** https://doi.org/10.5281/zenodo.25595403
 
 ## Abstract
@@ -12,9 +12,12 @@ We consider the t-J model on the square lattice in the thermodynamic limit, for 
 
 ## Contents
 
-- `paper/weak_exchange_t_j_model_square_lattice_v1.pdf`: the paper (v1, 28 pages).
-- `paper/weak_exchange_t_j_model_square_lattice_v1.tex`: its LaTeX source.
+- `paper/weak_exchange_t_j_model_square_lattice_v2.pdf`: the paper (v2, 29 pages).
+- `paper/weak_exchange_t_j_model_square_lattice_v2.tex`: its LaTeX source.
+- `lean/`: placeholder folder (will hold the Lean proof of this paper when available).
 - `SHA256SUMS`: checksums of the files.
+
+Earlier versions remain available at their tags.
 
 ## License
 
@@ -25,7 +28,7 @@ We consider the t-J model on the square lattice in the thermodynamic limit, for 
 
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
-- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-24 10:00:18 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981424** (`2026-12-24 10:06:40 UTC`)
+- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_weak-exchange-phase-separation-t-j-model-square-lattice/blob/main/timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](https://github.com/david44hello/paper_weak-exchange-phase-separation-t-j-model-square-lattice/blob/main/timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-24 10:00:18 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981424** (`2026-12-24 10:06:40 UTC`)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 
