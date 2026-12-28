@@ -1,0 +1,31 @@
+Copyright (C) Dave Goel 2026--now.
+
+The new Lean work and documentation are subject to LICENSE. Earlier
+files and portions by Dave Goel retain their Apache-2.0 terms. The
+full Apache License is reproduced in THIRD_PARTY/Apache-2.0.txt.
+
+The 763 unmodified modules under lean/HubbardCoexistence,
+lean/HubbardDoping, lean/HubbardTexture, lean/HubbardPlane,
+lean/HubbardFerro and lean/HubbardSurface are from revision 595efa3b
+of the earlier proof library at
+https://github.com/david44hello/paper_energy-of-doped-holes-hubbard-model/tree/595efa3be2f2eab785302694a5e09c3618904da0/lean
+
+Under lean/WeakExchange, the 561 required modules are carried from the
+companion three-dimensional weak-exchange t-J library (including
+JointIndependent and LabelMasks); the Flex modules adapt the cell,
+wall, flip, angle and one-body arguments from HubbardDoping and
+HubbardTexture to rectangular partitions with variable interval
+lengths, and the fixed-translation estimates adapt earlier hopping
+arguments to spatially weighted states.
+
+Under lean/SquareTJ, the modules Large31Coord, Large31Defs,
+Large31Hops, Large31Isolate, Large31Jump*, Large31Line*,
+Large31LinesBound, Large31Noise*, and GainQuarter adapt arguments from
+HubbardPlane (and Large31JumpGeometry adapts HubbardTexture.Angle.Geometry)
+to rectangular partitions with arbitrary interval lengths; FixedShift2D
+adapts fixed-translation hopping estimates to two dimensions. The
+original material in all those adaptations keeps the same grant as in
+revision 595efa3b.
+
+The verification scripts under lean/scripts adapt the earlier Apache
+scripts to this package's two statements, namespaces and claim map.
