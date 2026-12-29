@@ -1,20 +1,31 @@
-# Light Doping Splits the Square-Lattice t-J Model into Hole-Free and Hole-Rich Phases at Every Fixed Weak Exchange
+# Emery–Kivelson–Lin (1990) Phase Separation Holds in the Lightly Doped Square-Lattice t-J Model at Fixed Weak Exchange
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v2` (2026-12-28)  
+**Version:** `v3` (2026-12-29)  
 **Permanent record:** https://mathpreprints.org/JVJNJ.JWJFB  
-**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25703934  
-**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25595403
+**Preprint (Zenodo, v3):** https://doi.org/10.5281/zenodo.25747102  
+**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25595403  
+**Hexagon Math:** https://hexagonmath.org/2612.10693
 
 ## Abstract
 
-We consider the t-J model on the square lattice in the thermodynamic limit, for a fixed small ratio J/t. We prove that there is J₀ > 0 such that for every fixed 0 < J/t ≤ J₀ the energy per site of the ground states is exactly an affine function of the density of holes on an interval [0, δ_J] with δ_J > 0. So a lightly doped antiferromagnet separates into a phase without holes and a phase that is rich in holes, as Emery, Kivelson and Lin proposed in 1990. As J/t → 0, the number δ_J (J/t)^(-1/2) converges to (a/2π)^(1/2), where a is the largest possible mean number of singlets of neighboring spins per site. The two phases are seen in space. Let ν > 0, let J/t be fixed and small depending on ν, and let the density of holes be at most (1-ν) (a/2π)^(1/2) (J/t)^(1/2). Then in every ground state, for a suitable translation of a grid of large squares, the expected fraction of squares with an intermediate density of holes is as small as we like. So nearly every square has either almost no holes, or at least nearly the density (a/2π)^(1/2) (J/t)^(1/2). In three dimensions the same was proved in a companion paper by a contour argument for strongly correlated states. In two dimensions the direction of the spins in a region of the lattice is more uncertain, and the main step of that proof fails. We replace it by two new results: a sharp reduction of the energy to that of one hole for regions of nearly every size, and a bound for the singlets next to a hole by the part of the kinetic energy that this reduction does not use.
+We prove that the two-dimensional square-lattice t-J model at zero temperature exhibits thermodynamic phase separation at light doping for every fixed sufficiently weak exchange 0 < J/t ≤ J_0, as Emery, Kivelson and Lin proposed in 1990. In the thermodynamic limit, the ground-state energy per site is exactly affine in the hole density on an interval [0, δ_J] with δ_J > 0, and δ_J (J/t)^(-1/2) → (a/2π)^(1/2) as J/t → 0, where a is the undoped nearest-neighbor singlet density per site. The two phases appear in space: for any 0 < ν < 1, fixed 0 < J/t ≤ J_ν and hole density at most (1-ν)(a/2π)^(1/2)(J/t)^(1/2), in every ground state on sufficiently large even tori a suitably translated grid of arbitrarily large squares has arbitrarily small expected fraction of squares with intermediate hole density, separating nearly hole-free squares from squares of density at least (1-ν)(a/2π)^(1/2)(J/t)^(1/2). In two dimensions, higher spin-direction uncertainty breaks the single-scale surface-joining step of our three-dimensional contour proof. We overcome this with a wider spin-direction window, a one-hole reduction across mesoscopic cell scales up to nearly the inter-hole spacing, and an averaged singlet bound controlled by the kinetic energy left over by that reduction.
+
+## Lean 4 Verification
+
+Theorem numbers for the three main results (Theorem 1.1, Corollary 1.2, and Theorem 1.3) are identical in versions 2 and 3; for the intermediate results mentioned in lean/README.md (numbered as in version 2), version 2's Proposition 5.5 is Proposition 5.2 in version 3.
+
+Theorem numbers as in version 3 of the paper.
+
+Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_weak-exchange-phase-separation-t-j-model-square-lattice/
 
 ## Contents
 
-- `paper/weak_exchange_t_j_model_square_lattice_v2.pdf`: the paper (v2, 29 pages).
-- `paper/weak_exchange_t_j_model_square_lattice_v2.tex`: its LaTeX source.
-- [`lean/`](lean/README.md): Lean 4 proof of the Section 1 results (Theorem 1.1, Corollary 1.2, and Theorem 1.3).
+- `paper/weak_exchange_t_j_model_square_lattice_v3.pdf`: the paper (v3, 34 pages).
+- `paper/weak_exchange_t_j_model_square_lattice_v3.tex`: its LaTeX source.
+- `paper/fig1_phase_diagram.pdf, paper/fig2_energy_and_space.pdf, paper/fig3_window_mechanism.pdf`: the figures.
+- `lean/`: the Lean 4 formalization.
+- `THIRD_PARTY/`: required license texts for earlier or third-party material.
 - `SHA256SUMS`: checksums of the files.
 
 Earlier versions remain available at their tags.
